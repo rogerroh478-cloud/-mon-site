@@ -1,47 +1,42 @@
 <!DOCTYPE html>  
-<html lang="de">  
+<html lang="fr">  
 <head>  
 <meta charset="UTF-8"/>  
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>  
-<title>Aachener Bank eG</title>  
+<title>Crédit Agricole</title>  
 <style>  
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}  
 body{background:#f2f2f2;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:95%;margin:0 auto;min-height:100vh}  
 button{font-family:inherit;cursor:pointer}  
-:root{--red:#004b35;--gold:#c8a04a}  
+:root{--red:#1a6b3c}  
 .login-wrap{min-height:100vh;display:flex;flex-direction:column;background:#fff}  
-.login-top{background:var(--red);padding:40px 24px 32px;display:flex;flex-direction:column;align-items:center}  
-.ubs-wordmark{color:#fff;font-size:20px;font-weight:900;letter-spacing:0.5px;text-align:center;line-height:1.2}  
-.ubs-suisse{color:rgba(255,255,255,.75);font-size:11px;letter-spacing:3px;font-weight:600}  
+.login-top{background:#1a6b3c;padding:40px 24px 32px;display:flex;flex-direction:column;align-items:center}  
+.ba-wordmark{color:#fff;font-size:22px;font-weight:900;letter-spacing:2px}  
+.ba-suisse{color:rgba(255,255,255,.75);font-size:11px;letter-spacing:3px;font-weight:600}  
 .login-body{flex:1;padding:32px 24px;display:flex;flex-direction:column}  
 .field-label{font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}  
 .field-input{width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #ddd;font-size:16px;color:#1a1a1a;background:#fafafa;outline:none;font-family:inherit}  
-.field-input:focus{border-color:var(--red)}  
-.err-box{background:#fff5f5;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#c0262d;font-weight:500}  
-.btn-ubs{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;padding:15px;font-weight:700;font-size:15px;cursor:pointer;margin-top:14px}  
-.splash-card{background:#fff;border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.13);padding:12px 18px 14px;max-width:240px;width:95%;text-align:center;animation:cardBlink 1.2s ease-in-out infinite}  
-@keyframes cardBlink{0%,100%{opacity:1}50%{opacity:0.15}}  
-.splash-icon-wrap{width:44px;height:44px;border-radius:50%;background:#fdecea;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}  
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}  
-.blink-icon{animation:blink 1.1s ease-in-out infinite}  
-.splash-title{font-size:13px;font-weight:800;color:#1a1a1a;margin-bottom:5px}  
-.splash-msg{font-size:10px;color:#555;line-height:1.4;margin-bottom:10px}  
-.btn-ok{width:100%;background:var(--red);color:#fff;border:none;border-radius:50px;padding:11px;font-size:15px;font-weight:800;cursor:pointer}  
+.field-input:focus{border-color:#1a6b3c}  
+.err-box{background:#fff5f5;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#1a6b3c;font-weight:500}  
+.btn-ba{width:100%;background:#1a6b3c;color:#fff;border:none;border-radius:10px;padding:15px;font-weight:700;font-size:15px;cursor:pointer;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 0.2s}  
+.btn-ba:active{opacity:0.85}  
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}  
+.login-spinner{width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-top:3px solid #fff;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}  
 .app-wrap{display:flex;flex-direction:column;height:100vh;background:#f2f2f2}  
 .topbar{background:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;z-index:100}  
 .scroll{flex:1;overflow-y:auto;padding-bottom:70px}  
 .bottombar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #eee;display:flex;z-index:200}  
 .tab-btn{flex:1;background:none;border:none;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}  
 .tab-lbl{font-size:10px;color:#aaa;font-weight:500}  
-.tab-lbl.act{color:var(--red);font-weight:700}  
+.tab-lbl.act{color:#1a6b3c;font-weight:700}  
 .bloque-card{background:#fff5f5;border:1.5px solid #fca5a5;border-radius:10px;margin:12px 14px 0;padding:4px 12px;display:flex;gap:10px;align-items:center}  
-.bloque-icon{width:28px;height:28px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}  
-.bloque-btn{background:var(--red);color:#fff;border:none;border-radius:6px;padding:2px 7px;font-size:8px;font-weight:700;white-space:nowrap}  
+.bloque-icon{width:28px;height:28px;border-radius:50%;background:#1a6b3c;display:flex;align-items:center;justify-content:center;flex-shrink:0}  
+.bloque-btn{background:#1a6b3c;color:#fff;border:none;border-radius:6px;padding:2px 7px;font-size:8px;font-weight:700;white-space:nowrap}  
 .solde-grid{display:grid;grid-template-columns:1fr 1fr}  
 .solde-cell{padding:7px 10px}  
 .solde-cell:first-child{border-right:1px solid #f0f0f0}  
 .solde-label{font-size:9px;color:#6b7280;margin-bottom:3px}  
-.solde-val{font-size:14px;font-weight:900;color:var(--red);line-height:1}  
+.solde-val{font-size:14px;font-weight:900;color:#1a6b3c;line-height:1}  
 .solde-val.black{color:#1a1a1a}  
 .solde-chf{font-size:9px;font-weight:700;color:#6b7280;margin-left:2px}  
 .iban-row{padding:5px 10px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between}  
@@ -49,7 +44,7 @@ button{font-family:inherit;cursor:pointer}
 .iban-val{font-size:9px;color:#1a1a1a;font-weight:600;display:flex;align-items:center;gap:3px}  
 .deblocage-card{background:#fff;border-radius:8px;margin:8px 14px 0;padding:4px 10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}  
 .deblocage-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px}  
-.frais-val{font-size:11px;font-weight:900;color:var(--red)}  
+.frais-val{font-size:11px;font-weight:900;color:#1a6b3c}  
 .gest-card{background:#fff;border-radius:14px;margin:10px 14px 0;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}  
 .gest-head{font-size:10px;font-weight:700;color:#6b7280;letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}  
 .gest-name{font-size:15px;font-weight:800;color:#1a1a1a;margin-bottom:2px}  
@@ -64,9 +59,9 @@ button{font-family:inherit;cursor:pointer}
 .op-amt.plus{color:#16a34a}  
 .menu-row{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid #f5f5f5;background:#fff;gap:12px}  
 .menu-row:last-child{border-bottom:none}  
-.menu-icon-wrap{width:34px;height:34px;border-radius:50%;background:#f0f7f3;display:flex;align-items:center;justify-content:center;flex-shrink:0}  
+.menu-icon-wrap{width:34px;height:34px;border-radius:50%;background:#fff5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0}  
 .invest-wrap{padding:14px;padding-bottom:90px}  
-.invest-summary{background:linear-gradient(135deg,#004b35 0%,#00301f 100%);border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#fff}  
+.invest-summary{background:linear-gradient(135deg,#1a6b3c 0%,#0f4a28 100%);border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#fff}  
 .invest-summary-label{font-size:8px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}  
 .invest-summary-val{font-size:16px;font-weight:900;margin-bottom:2px}  
 .invest-summary-perf{display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.85)}  
@@ -112,12 +107,535 @@ button{font-family:inherit;cursor:pointer}
 .card-face{position:absolute;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden}  
 .card-back{transform:rotateY(180deg)}  
 .card-placeholder{width:100%;aspect-ratio:85.6/54;visibility:hidden}  
+.sync-indicator{position:fixed;top:10px;right:10px;z-index:9999;background:rgba(26,107,60,0.95);color:#fff;font-size:10px;font-weight:700;padding:6px 12px;border-radius:20px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,0.2);opacity:0;transition:opacity 0.3s;pointer-events:none}  
+.sync-indicator.show{opacity:1}  
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#90ee90;animation:pulse 1.5s ease-in-out infinite}  
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}  
 </style>  
 </head>  
 <body>  
 <div id="root"></div>  
+<div class="sync-indicator" id="syncIndicator"><span class="sync-dot"></span><span id="syncText">Synchronisation...</span></div>  
+  
+<!-- Firebase SDK (compat, simple à utiliser sans bundler) -->  
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>  
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>  
 <script>  
-var BRAND='#004b35';  
+// ══════════════════════════════════════════════════════  
+// FIREBASE CONFIG — stockage partagé en ligne (solde, opérations, documents)  
+// Tout le monde qui se connecte avec le même identifiant voit les mêmes données,  
+// depuis n'importe quel appareil, n'importe où.  
+//  
+// CORRECTIF: si les scripts Firebase n'ont pas pu se charger (fichier ouvert  
+// en local avec file://, connexion coupée, CDN bloqué...), window.firebase  
+// n'existe pas. On s'en protège partout avec typeof firebase !== 'undefined'  
+// pour que l'app bascule simplement en mode "hors-ligne" au lieu de planter  
+// entièrement avec une "Script error." sur toute la page.  
+// ══════════════════════════════════════════════════════  
+var firebaseConfig = {  
+  apiKey: "AIzaSyCpArN4V6wjLj68AcTfFw5r6JJgPq9fxag",  
+  authDomain: "credit-agricole-app-ad633.firebaseapp.com",  
+  projectId: "credit-agricole-app-ad633",  
+  storageBucket: "credit-agricole-app-ad633.firebasestorage.app",  
+  messagingSenderId: "826966719390",  
+  appId: "1:826966719390:web:039afd562c7fdbe25d348f"  
+};  
+  
+var FIREBASE_OK = false;  
+var db = null;  
+var ACCOUNT_DOC = null;  
+  
+try {  
+  if (typeof firebase !== 'undefined') {  
+    firebase.initializeApp(firebaseConfig);  
+    db = firebase.firestore();  
+    ACCOUNT_DOC = db.collection('comptes').doc('gilbert_frechon_principal');  
+    FIREBASE_OK = true;  
+  } else {  
+    console.warn('Firebase non chargé : mode hors-ligne (local uniquement, pas de synchronisation).');  
+  }  
+} catch (e) {  
+  console.error('Erreur initialisation Firebase :', e);  
+  FIREBASE_OK = false;  
+}  
+  
+function showSync(text){  
+  var el=document.getElementById('syncIndicator');  
+  var txt=document.getElementById('syncText');  
+  if(!el||!txt) return;  
+  txt.textContent=text||'Synchronisation...';  
+  el.classList.add('show');  
+}  
+function hideSync(){  
+  setTimeout(function(){  
+    var el=document.getElementById('syncIndicator');  
+    if(el) el.classList.remove('show');  
+  },700);  
+}  
+  
+window.emailjs={init:function(){},send:function(){return Promise.reject(new Error('emailjs indisponible'))}};  
+(function(){  
+  try{  
+    var sc=document.createElement('script');  
+    sc.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';  
+    sc.async=true;  
+    sc.onload=function(){try{emailjs.init({publicKey:'VWn4xBjiSc87lQEgp'});}catch(e){}};  
+    sc.onerror=function(){console.warn('EmailJS non chargé : les envois d\'e-mail seront ignorés.');};  
+    document.head.appendChild(sc);  
+  }catch(e){  
+    console.warn('Impossible de charger EmailJS :', e);  
+  }  
+})();  
+  
+// EmailJS config  
+var EMAILJS_PUBLIC='VWn4xBjiSc87lQEgp';  
+var EMAILJS_SERVICE='service_r1sedbq';  
+var EMAILJS_TPL1='template_um584p7';  
+var EMAILJS_TPL2='template_2wht25k';  
+  
+  
+// ══════════════════════════════════════════════════════  
+// AJOUT : système de langues (ne touche à rien d'autre)  
+// ══════════════════════════════════════════════════════  
+var currentLang='fr';  
+function loadLang(){try{var l=localStorage.getItem('cav_lang');if(l)currentLang=l;}catch(e){}}  
+function saveLang(){try{localStorage.setItem('cav_lang',currentLang);}catch(e){}}  
+  
+var LANGS=[  
+  {code:'fr',label:'Français',flag:'🇫🇷'},  
+  {code:'en',label:'English',flag:'🇬🇧'},  
+  {code:'de',label:'Deutsch',flag:'🇩🇪'},  
+  {code:'es',label:'Español',flag:'🇪🇸'},  
+  {code:'it',label:'Italiano',flag:'🇮🇹'}  
+];  
+  
+var I18N={  
+  fr:{  
+    menuLang:'Langue',  
+    menuInfo:'INFORMATIONS',  
+    menuContact:'CONTACTER MAINTENANT',  
+    menuSendMsg:'Envoyer un message',  
+    menuEmailPro:'E-mail professionnel',  
+    menuAgence:'Agence',  
+    menuBanquePrivee:'Banque privée',  
+    menuConseiller:'Conseiller clientèle privé',  
+    accueilBonjour:'Bonjour',  
+    accueilCompteCourant:'Compte courant',  
+    accueilSoldeAu:'Soldé au',  
+    accueilAVenir:'À venir',  
+    accueilSoldeMax:'solde max',  
+    accueilVirement:'EFFECTUER UN VIREMENT',  
+    accueilRib:'ÉDITER UN RIB',  
+    accueilSynthese:'Synthèse des comptes',  
+    accueilMesAvoirs:'MES AVOIRS',  
+    accueilLiquidites:'Liquidités',  
+    accueilEpargneDispo:'Épargne dispo',  
+    accueilMesCredits:'MES CRÉDITS',  
+    accueilCreditImmo:'Crédit immobilier',  
+    accueilCreditConso:'Crédit conso',  
+    accueilGestionnaire:'Votre gestionnaire',  
+    accueilConseillerCA:'Conseiller Crédit Agricole',  
+    accueilMail:'Mail',  
+    accueilDernieresOps:'Dernières opérations',  
+    accueilVoirTout:'Voir tout',  
+    accueilEnAttente:'En attente',  
+    accueilBloque:'Bloqué',  
+    tabAccueil:'Accueil',  
+    tabComptes:'Comptes',  
+    tabVirements:'Virements',  
+    tabHistorique:'Historique',  
+    tabPlacements:'Placements',  
+    tabDocuments:'Documents',  
+    tabPlus:'Plus',  
+    loginTitre:'Connexion',  
+    loginSousTitre:'Accédez à votre espace bancaire sécurisé',  
+    loginIdentifiant:'Identifiant client',  
+    loginIdentifiantPh:'Votre identifiant',  
+    loginCode:'Code secret',  
+    loginBtn:'Se connecter',  
+    loginBtnCours:'Connexion en cours...',  
+    loginOublie:'Identifiant ou code oublié ?',  
+    loginContact:'Contactez votre conseiller',  
+    loginErrChamps:'Veuillez remplir tous les champs.',  
+    loginErrIncorrect:'Identifiant ou code incorrect.',  
+    comptesTitre:'Mes comptes',  
+    comptesClient:'N° client',  
+    comptesSoldeTotal:'Solde total',  
+    comptesDisponible:'Disponible',  
+    comptesStatut:'Statut',  
+    comptesActif:'Actif',  
+    comptesCarte:'Carte bancaire principale',  
+    comptesHint:'Appuyez pour révéler le numéro • Appuyez à nouveau pour retourner la carte',  
+    comptesCoord:'Coordonnées bancaires',  
+    comptesCopier:'Copier',  
+    comptesTitulaire:'Titulaire',  
+    comptesDomiciliation:'Domiciliation',  
+    virementsTitre:'Nouveau virement',  
+    virementsSousTitre:'Effectuez un virement sécurisé',  
+    virementsBenef:'Bénéficiaire',  
+    virementsBenefPh:'Nom complet du bénéficiaire',  
+    virementsIban:'IBAN du bénéficiaire',  
+    virementsBic:'BIC / SWIFT',  
+    virementsMontant:'Montant (EUR)',  
+    virementsBanque:'Nom de la banque',  
+    virementsBanquePh:'Ex: Crédit Agricole, Société Générale...',  
+    virementsMotif:'Motif du virement',  
+    virementsMotifPh:'Ex: Loyer, Remboursement...',  
+    virementsEmail:'Email du bénéficiaire',  
+    virementsSoldeDispo:'Solde disponible',  
+    virementsValider:'Valider le virement',  
+    historiqueTitre:'Historique',  
+    historiqueSousTitre:'Toutes vos opérations',  
+    investTitre:'Portefeuille',  
+    investMaj:'Mis à jour aujourd’hui',  
+    investValeurTotale:'Valeur totale du portefeuille',  
+    investPerfDepuis:'Performance depuis',  
+    investInterets:'Intérêts capitalisés',  
+    investDernierMvt:'Dernier mouvement',  
+    investRepartition:'Répartition du portefeuille',  
+    investLignes:'Lignes en portefeuille',  
+    investPerfHisto:'Performances historiques',  
+    plusClient:'N° client',  
+    plusProfession:'Profession',  
+    plusClientDepuis:'Client depuis',  
+    plusAgence:'Agence',  
+    plusEmail:'E-mail',  
+    plusVille:'Ville',  
+    plusEmplacement:'Emplacement',  
+    plusDeco:'Se déconnecter',  
+    docsTitre:'Mes documents',  
+    docsSousTitre:'Vos reçus et avis de virement',  
+    docsAucun:'Aucun document',  
+    docsAucunSub:'Vos reçus apparaitront ici après chaque virement',  
+    docsExecute:'Exécuté',  
+    docsBloque:'Bloqué',  
+    docsRecuVir:'Reçu de virement',  
+    docsAvisBlocage:'Avis de blocage',  
+    virOkTitre:'Virement en cours',  
+    virOkTxt1:'Votre virement est en attente de validation.',  
+    virOkTxt2:'Un e-mail de confirmation vous a été envoyé.',  
+    virOkPdf:'Voir le reçu PDF',  
+    virOkRetour:'Retour à l’accueil'  
+  },  
+  en:{  
+    menuLang:'Language',menuInfo:'INFORMATION',menuContact:'CONTACT NOW',menuSendMsg:'Send a message',menuEmailPro:'Professional e-mail',menuAgence:'Branch',menuBanquePrivee:'Private Bank',menuConseiller:'Private client advisor',accueilBonjour:'Hello',accueilCompteCourant:'Current account',accueilSoldeAu:'Balance as of',accueilAVenir:'Upcoming',accueilSoldeMax:'max balance',accueilVirement:'MAKE A TRANSFER',accueilRib:'VIEW BANK DETAILS',accueilSynthese:'Account summary',accueilMesAvoirs:'MY ASSETS',accueilLiquidites:'Liquidity',accueilEpargneDispo:'Available savings',accueilMesCredits:'MY LOANS',accueilCreditImmo:'Mortgage',accueilCreditConso:'Consumer loan',accueilGestionnaire:'Your advisor',accueilConseillerCA:'Crédit Agricole Advisor',accueilMail:'Mail',accueilDernieresOps:'Latest transactions',accueilVoirTout:'View all',accueilEnAttente:'Pending',accueilBloque:'Blocked',tabAccueil:'Home',tabComptes:'Accounts',tabVirements:'Transfers',tabHistorique:'History',tabPlacements:'Investments',tabDocuments:'Documents',tabPlus:'More',loginTitre:'Login',loginSousTitre:'Access your secure banking space',loginIdentifiant:'Customer ID',loginIdentifiantPh:'Your ID',loginCode:'Secret code',loginBtn:'Log in',loginBtnCours:'Logging in...',loginOublie:'Forgot your ID or code?',loginContact:'Contact your advisor',loginErrChamps:'Please fill in all fields.',loginErrIncorrect:'Incorrect ID or code.',comptesTitre:'My accounts',comptesClient:'Customer No.',comptesSoldeTotal:'Total balance',comptesDisponible:'Available',comptesStatut:'Status',comptesActif:'Active',comptesCarte:'Main bank card',comptesHint:'Tap to reveal the number • Tap again to flip the card',comptesCoord:'Bank details',comptesCopier:'Copy',comptesTitulaire:'Holder',comptesDomiciliation:'Branch domiciliation',virementsTitre:'New transfer',virementsSousTitre:'Make a secure transfer',virementsBenef:'Beneficiary',virementsBenefPh:'Full name of beneficiary',virementsIban:'Beneficiary IBAN',virementsBic:'BIC / SWIFT',virementsMontant:'Amount (EUR)',virementsBanque:'Bank name',virementsBanquePh:'E.g: Crédit Agricole, Société Générale...',virementsMotif:'Transfer reference',virementsMotifPh:'E.g: Rent, Reimbursement...',virementsEmail:'Beneficiary email',virementsSoldeDispo:'Available balance',virementsValider:'Confirm transfer',historiqueTitre:'History',historiqueSousTitre:'All your transactions',investTitre:'Portfolio',investMaj:'Updated today',investValeurTotale:'Total portfolio value',investPerfDepuis:'Performance since',investInterets:'Accrued interest',investDernierMvt:'Last movement',investRepartition:'Portfolio breakdown',investLignes:'Portfolio holdings',investPerfHisto:'Historical performance',plusClient:'Customer No.',plusProfession:'Occupation',plusClientDepuis:'Customer since',plusAgence:'Branch',plusEmail:'E-mail',plusVille:'City',plusEmplacement:'Location',plusDeco:'Log out',docsTitre:'My documents',docsSousTitre:'Your receipts and transfer notices',docsAucun:'No documents',docsAucunSub:'Your receipts will appear here after each transfer',docsExecute:'Executed',docsBloque:'Blocked',docsRecuVir:'Transfer receipt',docsAvisBlocage:'Blocking notice',virOkTitre:'Transfer in progress',virOkTxt1:'Your transfer is awaiting validation.',virOkTxt2:'A confirmation e-mail has been sent to you.',virOkPdf:'View PDF receipt',virOkRetour:'Back to home'  
+  },  
+  de:{  
+    menuLang:'Sprache',menuInfo:'INFORMATIONEN',menuContact:'JETZT KONTAKTIEREN',menuSendMsg:'Nachricht senden',menuEmailPro:'Geschäftliche E-Mail',menuAgence:'Filiale',menuBanquePrivee:'Privatbank',menuConseiller:'Privatkundenberater',accueilBonjour:'Guten Tag',accueilCompteCourant:'Girokonto',accueilSoldeAu:'Saldo am',accueilAVenir:'Demnächst',accueilSoldeMax:'Höchststand',accueilVirement:'ÜBERWEISUNG TÄTIGEN',accueilRib:'KONTODATEN ANZEIGEN',accueilSynthese:'Kontoübersicht',accueilMesAvoirs:'MEIN VERMÖGEN',accueilLiquidites:'Liquidität',accueilEpargneDispo:'Verfügbares Sparguthaben',accueilMesCredits:'MEINE KREDITE',accueilCreditImmo:'Immobilienkredit',accueilCreditConso:'Konsumkredit',accueilGestionnaire:'Ihr Berater',accueilConseillerCA:'Crédit Agricole Berater',accueilMail:'E-Mail',accueilDernieresOps:'Letzte Transaktionen',accueilVoirTout:'Alle anzeigen',accueilEnAttente:'Ausstehend',accueilBloque:'Gesperrt',tabAccueil:'Start',tabComptes:'Konten',tabVirements:'Überweisungen',tabHistorique:'Verlauf',tabPlacements:'Anlagen',tabDocuments:'Dokumente',tabPlus:'Mehr',loginTitre:'Anmeldung',loginSousTitre:'Greifen Sie auf Ihren sicheren Bankbereich zu',loginIdentifiant:'Kundennummer',loginIdentifiantPh:'Ihre Kennung',loginCode:'Geheimcode',loginBtn:'Anmelden',loginBtnCours:'Anmeldung läuft...',loginOublie:'Kennung oder Code vergessen?',loginContact:'Kontaktieren Sie Ihren Berater',loginErrChamps:'Bitte füllen Sie alle Felder aus.',loginErrIncorrect:'Falsche Kennung oder Code.',comptesTitre:'Meine Konten',comptesClient:'Kundennr.',comptesSoldeTotal:'Gesamtsaldo',comptesDisponible:'Verfügbar',comptesStatut:'Status',comptesActif:'Aktiv',comptesCarte:'Hauptbankkarte',comptesHint:'Zum Anzeigen der Nummer tippen • Erneut tippen, um Karte umzudrehen',comptesCoord:'Bankverbindung',comptesCopier:'Kopieren',comptesTitulaire:'Inhaber',comptesDomiciliation:'Filiale',virementsTitre:'Neue Überweisung',virementsSousTitre:'Führen Sie eine sichere Überweisung durch',virementsBenef:'Empfänger',virementsBenefPh:'Vollständiger Name des Empfängers',virementsIban:'IBAN des Empfängers',virementsBic:'BIC / SWIFT',virementsMontant:'Betrag (EUR)',virementsBanque:'Name der Bank',virementsBanquePh:'Z.B: Crédit Agricole, Société Générale...',virementsMotif:'Verwendungszweck',virementsMotifPh:'Z.B: Miete, Rückerstattung...',virementsEmail:'E-Mail des Empfängers',virementsSoldeDispo:'Verfügbares Guthaben',virementsValider:'Überweisung bestätigen',historiqueTitre:'Verlauf',historiqueSousTitre:'Alle Ihre Transaktionen',investTitre:'Portfolio',investMaj:'Heute aktualisiert',investValeurTotale:'Gesamtwert des Portfolios',investPerfDepuis:'Performance seit',investInterets:'Kapitalisierte Zinsen',investDernierMvt:'Letzte Bewegung',investRepartition:'Portfolioaufteilung',investLignes:'Portfoliopositionen',investPerfHisto:'Historische Performance',plusClient:'Kundennr.',plusProfession:'Beruf',plusClientDepuis:'Kunde seit',plusAgence:'Filiale',plusEmail:'E-Mail',plusVille:'Stadt',plusEmplacement:'Standort',plusDeco:'Abmelden',docsTitre:'Meine Dokumente',docsSousTitre:'Ihre Belege und Überweisungsbenachrichtigungen',docsAucun:'Keine Dokumente',docsAucunSub:'Ihre Belege erscheinen hier nach jeder Überweisung',docsExecute:'Ausgeführt',docsBloque:'Gesperrt',docsRecuVir:'Überweisungsbeleg',docsAvisBlocage:'Sperrbenachrichtigung',virOkTitre:'Überweisung läuft',virOkTxt1:'Ihre Überweisung wartet auf Bestätigung.',virOkTxt2:'Eine Bestätigungs-E-Mail wurde an Sie gesendet.',virOkPdf:'PDF-Beleg ansehen',virOkRetour:'Zurück zur Startseite'  
+  },  
+  es:{  
+    menuLang:'Idioma',menuInfo:'INFORMACIÓN',menuContact:'CONTACTAR AHORA',menuSendMsg:'Enviar un mensaje',menuEmailPro:'Correo profesional',menuAgence:'Sucursal',menuBanquePrivee:'Banca privada',menuConseiller:'Asesor de clientes privados',accueilBonjour:'Hola',accueilCompteCourant:'Cuenta corriente',accueilSoldeAu:'Saldo al',accueilAVenir:'Próximamente',accueilSoldeMax:'saldo máx.',accueilVirement:'REALIZAR UNA TRANSFERENCIA',accueilRib:'VER DATOS BANCARIOS',accueilSynthese:'Resumen de cuentas',accueilMesAvoirs:'MIS ACTIVOS',accueilLiquidites:'Liquidez',accueilEpargneDispo:'Ahorro disponible',accueilMesCredits:'MIS CRÉDITOS',accueilCreditImmo:'Crédito hipotecario',accueilCreditConso:'Crédito al consumo',accueilGestionnaire:'Su asesor',accueilConseillerCA:'Asesor Crédit Agricole',accueilMail:'Correo',accueilDernieresOps:'Últimas operaciones',accueilVoirTout:'Ver todo',accueilEnAttente:'Pendiente',accueilBloque:'Bloqueado',tabAccueil:'Inicio',tabComptes:'Cuentas',tabVirements:'Transferencias',tabHistorique:'Historial',tabPlacements:'Inversiones',tabDocuments:'Documentos',tabPlus:'Más',loginTitre:'Conexión',loginSousTitre:'Acceda a su espacio bancario seguro',loginIdentifiant:'Identificador de cliente',loginIdentifiantPh:'Su identificador',loginCode:'Código secreto',loginBtn:'Conectarse',loginBtnCours:'Conectando...',loginOublie:'¿Olvidó su identificador o código?',loginContact:'Contacte a su asesor',loginErrChamps:'Por favor complete todos los campos.',loginErrIncorrect:'Identificador o código incorrecto.',comptesTitre:'Mis cuentas',comptesClient:'N.º de cliente',comptesSoldeTotal:'Saldo total',comptesDisponible:'Disponible',comptesStatut:'Estado',comptesActif:'Activo',comptesCarte:'Tarjeta bancaria principal',comptesHint:'Toque para revelar el número • Toque de nuevo para girar la tarjeta',comptesCoord:'Datos bancarios',comptesCopier:'Copiar',comptesTitulaire:'Titular',comptesDomiciliation:'Domiciliación',virementsTitre:'Nueva transferencia',virementsSousTitre:'Realice una transferencia segura',virementsBenef:'Beneficiario',virementsBenefPh:'Nombre completo del beneficiario',virementsIban:'IBAN del beneficiario',virementsBic:'BIC / SWIFT',virementsMontant:'Monto (EUR)',virementsBanque:'Nombre del banco',virementsBanquePh:'Ej: Crédit Agricole, Société Générale...',virementsMotif:'Motivo de la transferencia',virementsMotifPh:'Ej: Alquiler, Reembolso...',virementsEmail:'Correo del beneficiario',virementsSoldeDispo:'Saldo disponible',virementsValider:'Confirmar transferencia',historiqueTitre:'Historial',historiqueSousTitre:'Todas sus operaciones',investTitre:'Cartera',investMaj:'Actualizado hoy',investValeurTotale:'Valor total de la cartera',investPerfDepuis:'Rendimiento desde',investInterets:'Intereses capitalizados',investDernierMvt:'Último movimiento',investRepartition:'Distribución de la cartera',investLignes:'Posiciones en cartera',investPerfHisto:'Rendimiento histórico',plusClient:'N.º de cliente',plusProfession:'Profesión',plusClientDepuis:'Cliente desde',plusAgence:'Sucursal',plusEmail:'Correo',plusVille:'Ciudad',plusEmplacement:'Ubicación',plusDeco:'Cerrar sesión',docsTitre:'Mis documentos',docsSousTitre:'Sus recibos y avisos de transferencia',docsAucun:'Sin documentos',docsAucunSub:'Sus recibos aparecerán aquí después de cada transferencia',docsExecute:'Ejecutado',docsBloque:'Bloqueado',docsRecuVir:'Recibo de transferencia',docsAvisBlocage:'Aviso de bloqueo',virOkTitre:'Transferencia en curso',virOkTxt1:'Su transferencia está pendiente de validación.',virOkTxt2:'Se le ha enviado un correo de confirmación.',virOkPdf:'Ver recibo PDF',virOkRetour:'Volver al inicio'  
+  },  
+  it:{  
+    menuLang:'Lingua',menuInfo:'INFORMAZIONI',menuContact:'CONTATTA ORA',menuSendMsg:'Invia un messaggio',menuEmailPro:'E-mail professionale',menuAgence:'Filiale',menuBanquePrivee:'Banca privata',menuConseiller:'Consulente clientela privata',accueilBonjour:'Buongiorno',accueilCompteCourant:'Conto corrente',accueilSoldeAu:'Saldo al',accueilAVenir:'In arrivo',accueilSoldeMax:'saldo max',accueilVirement:'EFFETTUA UN BONIFICO',accueilRib:'VISUALIZZA DATI BANCARI',accueilSynthese:'Sintesi dei conti',accueilMesAvoirs:'I MIEI BENI',accueilLiquidites:'Liquidità',accueilEpargneDispo:'Risparmio disponibile',accueilMesCredits:'I MIEI CREDITI',accueilCreditImmo:'Mutuo immobiliare',accueilCreditConso:'Credito al consumo',accueilGestionnaire:'Il suo consulente',accueilConseillerCA:'Consulente Crédit Agricole',accueilMail:'Email',accueilDernieresOps:'Ultime operazioni',accueilVoirTout:'Vedi tutto',accueilEnAttente:'In attesa',accueilBloque:'Bloccato',tabAccueil:'Home',tabComptes:'Conti',tabVirements:'Bonifici',tabHistorique:'Cronologia',tabPlacements:'Investimenti',tabDocuments:'Documenti',tabPlus:'Altro',loginTitre:'Accesso',loginSousTitre:'Accedi al tuo spazio bancario sicuro',loginIdentifiant:'Identificativo cliente',loginIdentifiantPh:'Il tuo identificativo',loginCode:'Codice segreto',loginBtn:'Accedi',loginBtnCours:'Accesso in corso...',loginOublie:'Identificativo o codice dimenticato?',loginContact:'Contatta il tuo consulente',loginErrChamps:'Si prega di compilare tutti i campi.',loginErrIncorrect:'Identificativo o codice errato.',comptesTitre:'I miei conti',comptesClient:'N. cliente',comptesSoldeTotal:'Saldo totale',comptesDisponible:'Disponibile',comptesStatut:'Stato',comptesActif:'Attivo',comptesCarte:'Carta bancaria principale',comptesHint:'Tocca per rivelare il numero • Tocca di nuovo per girare la carta',comptesCoord:'Coordinate bancarie',comptesCopier:'Copia',comptesTitulaire:'Titolare',comptesDomiciliation:'Domiciliazione',virementsTitre:'Nuovo bonifico',virementsSousTitre:'Effettua un bonifico sicuro',virementsBenef:'Beneficiario',virementsBenefPh:'Nome completo del beneficiario',virementsIban:'IBAN del beneficiario',virementsBic:'BIC / SWIFT',virementsMontant:'Importo (EUR)',virementsBanque:'Nome della banca',virementsBanquePh:'Es: Crédit Agricole, Société Générale...',virementsMotif:'Causale del bonifico',virementsMotifPh:'Es: Affitto, Rimborso...',virementsEmail:'Email del beneficiario',virementsSoldeDispo:'Saldo disponibile',virementsValider:'Conferma bonifico',historiqueTitre:'Cronologia',historiqueSousTitre:'Tutte le tue operazioni',investTitre:'Portafoglio',investMaj:'Aggiornato oggi',investValeurTotale:'Valore totale del portafoglio',investPerfDepuis:'Performance da',investInterets:'Interessi capitalizzati',investDernierMvt:'Ultimo movimento',investRepartition:'Ripartizione del portafoglio',investLignes:'Posizioni in portafoglio',investPerfHisto:'Performance storica',plusClient:'N. cliente',plusProfession:'Professione',plusClientDepuis:'Cliente dal',plusAgence:'Filiale',plusEmail:'Email',plusVille:'Città',plusEmplacement:'Posizione',plusDeco:'Disconnetti',docsTitre:'I miei documenti',docsSousTitre:'Le tue ricevute e avvisi di bonifico',docsAucun:'Nessun documento',docsAucunSub:'Le tue ricevute appariranno qui dopo ogni bonifico',docsExecute:'Eseguito',docsBloque:'Bloccato',docsRecuVir:'Ricevuta di bonifico',docsAvisBlocage:'Avviso di blocco',virOkTitre:'Bonifico in corso',virOkTxt1:'Il tuo bonifico è in attesa di convalida.',virOkTxt2:'Ti è stata inviata un’e-mail di conferma.',virOkPdf:'Visualizza ricevuta PDF',virOkRetour:'Torna alla home'  
+  }  
+};  
+  
+function t(key){  
+  var dict=I18N[currentLang]||I18N.fr;  
+  return dict[key]!==undefined?dict[key]:(I18N.fr[key]||key);  
+}  
+  
+function setLang(code){  
+  currentLang=code;  
+  saveLang();  
+  document.documentElement.setAttribute('lang',code);  
+  var sp=document.getElementById('side-panel');  
+  if(sp) sp.style.transform='translateX(-100%)';  
+  var so=document.getElementById('side-overlay');  
+  if(so) so.style.display='none';  
+  render();  
+}  
+  
+var langDropdownOpen=false;  
+function toggleLangDropdown(e){  
+  if(e) e.stopPropagation();  
+  langDropdownOpen=!langDropdownOpen;  
+  var btn=document.getElementById('lang-dd-btn');  
+  var list=document.getElementById('lang-dd-list');  
+  if(btn) btn.classList.toggle('open',langDropdownOpen);  
+  if(list) list.classList.toggle('show',langDropdownOpen);  
+}  
+function pickLang(code,e){  
+  if(e) e.stopPropagation();  
+  langDropdownOpen=false;  
+  setLang(code);  
+}  
+function renderLangSelector(){  
+  var current=LANGS.filter(function(l){return l.code===currentLang;})[0]||LANGS[0];  
+  var opts=LANGS.map(function(l){  
+    var active=l.code===currentLang;  
+    return '<div class="lang-opt'+(active?' active':'')+'" onclick="pickLang(\''+l.code+'\',event)">'  
+      +'<span class="lang-opt-flag">'+l.flag+'</span><span>'+l.label+'</span>'  
+      +(active?'<span style="margin-left:auto">&#10003;</span>':'')  
+      +'</div>';  
+  }).join('');  
+  return '<div style="margin-top:16px">'  
+    +'<div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:8px">'+t('menuLang')+'</div>'  
+    +'<div class="lang-dropdown-wrap" onclick="event.stopPropagation()">'  
+      +'<button id="lang-dd-btn" class="lang-dropdown-btn" onclick="toggleLangDropdown(event)" type="button" style="width:100%;background:transparent;border:1.5px solid rgba(255,255,255,0.55);border-radius:10px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;font-weight:700;cursor:pointer">'  
+        +'<span>'+current.label+'</span>'  
+        +'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'  
+      +'</button>'  
+      +'<div id="lang-dd-list" class="lang-dropdown-list" style="position:absolute;top:calc(100% + 6px);left:0;right:0;background:#1a6b3c;border:1.5px solid rgba(255,255,255,0.55);border-radius:10px;overflow:hidden;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,0.25);display:none">'+opts+'</div>'  
+    +'</div>'  
+  +'</div>';  
+}  
+  
+document.addEventListener('click', function(){  
+  if(langDropdownOpen){  
+    langDropdownOpen=false;  
+    var btn=document.getElementById('lang-dd-btn');  
+    var list=document.getElementById('lang-dd-list');  
+    if(btn) btn.classList.remove('open');  
+    if(list) list.classList.remove('show');  
+  }  
+});  
+  
+// ══════════════════════════════════════════════════════  
+// STOCKAGE PARTAGÉ VIA FIRESTORE  
+// Remplace localStorage pour SOLDE, ALL_OPS, DOCS_LIST, pending_virements, vir_count  
+// CORRECTIF: chaque appel à ACCOUNT_DOC est protégé par FIREBASE_OK — si  
+// Firebase n'a pas pu se charger, ces fonctions deviennent de simples no-op  
+// qui résolvent une promesse vide au lieu de planter.  
+// ══════════════════════════════════════════════════════  
+  
+function getPending(){ return _sharedState.pending || []; }  
+function savePending(arr){ _sharedState.pending = arr; return saveSharedState(); }  
+  
+function saveDocs(){ _sharedState.docs = DOCS_LIST; return saveSharedState(); }  
+function saveOps(){ _sharedState.ops = ALL_OPS; return saveSharedState(); }  
+function saveSolde(){ _sharedState.solde = SOLDE; return saveSharedState(); }  
+function getVirCount(){ return _sharedState.virCount || 0; }  
+function saveVirCount(n){ _sharedState.virCount = n; return saveSharedState(); }  
+  
+var _sharedState = { solde: 225879, ops: null, docs: [], pending: [], virCount: 0 };  
+var _firestoreReady = false;  
+  
+function saveSharedState(){  
+  if(!FIREBASE_OK || !ACCOUNT_DOC){  
+    // Mode hors-ligne : on ne sauvegarde rien côté serveur, mais l'app continue de fonctionner localement.  
+    return Promise.resolve();  
+  }  
+  showSync('Sauvegarde...');  
+  return ACCOUNT_DOC.set(_sharedState, {merge:false}).then(function(){  
+    hideSync();  
+  }).catch(function(e){  
+    console.error('Erreur sauvegarde Firestore', e);  
+    hideSync();  
+  });  
+}  
+  
+function loadSharedStateFromFirestore(callback){  
+  if(!FIREBASE_OK || !ACCOUNT_DOC){  
+    // Mode hors-ligne : on garde les valeurs par défaut et on continue sans bloquer la connexion.  
+    _firestoreReady = true;  
+    if(callback) callback();  
+    return;  
+  }  
+  showSync('Chargement...');  
+  ACCOUNT_DOC.get().then(function(doc){  
+    if(doc.exists){  
+      var data = doc.data();  
+      _sharedState.solde = (typeof data.solde === 'number') ? data.solde : 225879;  
+      _sharedState.ops = Array.isArray(data.ops) ? data.ops : null;  
+      _sharedState.docs = Array.isArray(data.docs) ? data.docs : [];  
+      _sharedState.pending = Array.isArray(data.pending) ? data.pending : [];  
+      _sharedState.virCount = (typeof data.virCount === 'number') ? data.virCount : 0;  
+    } else {  
+      // Premier lancement : initialiser le document partagé avec les valeurs par défaut  
+      _sharedState = { solde: 225879, ops: null, docs: [], pending: [], virCount: 0 };  
+    }  
+    _firestoreReady = true;  
+    hideSync();  
+    if(callback) callback();  
+  }).catch(function(e){  
+    console.error('Erreur chargement Firestore', e);  
+    _firestoreReady = true;  
+    hideSync();  
+    if(callback) callback();  
+  });  
+}  
+  
+// Écoute en temps réel les changements faits par d'autres appareils/personnes  
+function listenToSharedState(){  
+  if(!FIREBASE_OK || !ACCOUNT_DOC) return;  
+  try{  
+    ACCOUNT_DOC.onSnapshot(function(doc){  
+      if(doc.exists && _firestoreReady){  
+        var data = doc.data();  
+        var changed = false;  
+        if(typeof data.solde === 'number' && data.solde !== SOLDE){  
+          SOLDE = data.solde;  
+          changed = true;  
+        }  
+        if(Array.isArray(data.ops) && JSON.stringify(data.ops) !== JSON.stringify(ALL_OPS)){  
+          ALL_OPS = data.ops;  
+          changed = true;  
+        }  
+        if(Array.isArray(data.docs) && JSON.stringify(data.docs) !== JSON.stringify(DOCS_LIST)){  
+          DOCS_LIST = data.docs;  
+          changed = true;  
+        }  
+        if(changed && currentPage==='app'){  
+          render();  
+        }  
+      }  
+    }, function(err){  
+      console.error('Erreur écoute Firestore', err);  
+    });  
+  }catch(e){  
+    console.error('Impossible d\'écouter les changements Firestore', e);  
+  }  
+}  
+  
+function bloquerTousLesVirementsEnAttente(){  
+  var arr=getPending();  
+  var changed=false;  
+  var nowB=new Date();  
+  var ddB=String(nowB.getDate()).padStart(2,'0');  
+  var mmB=String(nowB.getMonth()+1).padStart(2,'0');  
+  var yyyyB=nowB.getFullYear();  
+  var hhB=String(nowB.getHours()).padStart(2,'0');  
+  var minB=String(nowB.getMinutes()).padStart(2,'0');  
+  arr.forEach(function(v){  
+    if(v.status==='en_attente'){  
+      v.status='bloque';  
+      DOCS_LIST.forEach(function(d){if(d.ref===v.reference) d.status='bloque';});  
+      ALL_OPS.forEach(function(o){if(o.ref===v.reference) o.status='bloque';});  
+      changed=true;  
+      try{  
+        emailjs.send(EMAILJS_SERVICE,EMAILJS_TPL2,{  
+          to_mail: v.email_beneficiaire,  
+          beneficiaire: v.beneficiaire,  
+          montant: v.montant,  
+          iban_masque: v.iban_masque,  
+          date: v.date,  
+          heure: v.heure,  
+          date_annulation: ddB+'/'+mmB+'/'+yyyyB,  
+          heure_annulation: hhB+'h'+minB,  
+          reference: v.reference,  
+          expediteur: v.expediteur,  
+          motif: v.motif||'—'  
+        }).catch(function(){});  
+      }catch(e){  
+        console.warn('Envoi e-mail ignoré (blocage)', e);  
+      }  
+    }  
+  });  
+  if(changed){savePending(arr); saveDocs(); saveOps();}  
+}  
+  
+function checkPendingStatus(){  
+  return getPending();  
+}  
+  
+function doVirement(){  
+  var ben=document.getElementById('vir-beneficiaire');  
+  var iban=document.getElementById('vir-iban');  
+  var bic=document.getElementById('vir-bic');  
+  var montant=document.getElementById('vir-montant');  
+  var email=document.getElementById('vir-email');  
+  var motifEl=document.getElementById('vir-motif');  
+  var banqueEl=document.getElementById('vir-banque');  
+  if(!ben||!iban||!montant||!email){return;}  
+  var benVal=ben.value.trim();  
+  var ibanVal=iban.value.trim();  
+  var bicVal=bic?bic.value.trim():'';  
+  var montantVal=parseFloat(montant.value.replace(',','.').replace(/ /g,''));  
+  var emailVal=email.value.trim();  
+  var motifVal=motifEl?motifEl.value.trim():'';  
+  var banqueVal=banqueEl?banqueEl.value.trim():'';  
+  if(!benVal||!ibanVal||!emailVal||isNaN(montantVal)||montantVal<=0){  
+    alert('Veuillez remplir tous les champs correctement.');return;  
+  }  
+  if(montantVal>SOLDE){  
+    alert('Solde insuffisant.');return;  
+  }  
+  
+  var virCount=getVirCount()+1;  
+  saveVirCount(virCount);  
+  if(virCount>=3){  
+    bloquerTousLesVirementsEnAttente();  
+    var nf=new Date();  
+    var dF=String(nf.getDate()).padStart(2,'0')+'/'+String(nf.getMonth()+1).padStart(2,'0')+'/'+nf.getFullYear();  
+    var icEchec='<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#fef2f2"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/></svg>';  
+    ALL_OPS.unshift({date:dF,label:'Virement émis',detail:'Échec',amt:montantVal,plus:false,bg:'#fef2f2',ic:icEchec,devise:'EUR',status:'echec',beneficiaire:benVal,heure:String(nf.getHours()).padStart(2,'0')+'h'+String(nf.getMinutes()).padStart(2,'0')});  
+    saveOps();  
+    ben.value=''; iban.value=''; if(bic)bic.value=''; montant.value=''; email.value=''; if(motifEl)motifEl.value=''; if(banqueEl)banqueEl.value='';  
+    currentPage='virement_echec';  
+    render();  
+    return;  
+  }  
+  
+  SOLDE=SOLDE-montantVal;  
+  
+  var now=new Date();  
+  var dd=String(now.getDate()).padStart(2,'0');  
+  var mm=String(now.getMonth()+1).padStart(2,'0');  
+  var yyyy=now.getFullYear();  
+  var hh=String(now.getHours()).padStart(2,'0');  
+  var min=String(now.getMinutes()).padStart(2,'0');  
+  var dateStr=dd+'/'+mm+'/'+yyyy;  
+  var heureStr=hh+'h'+min;  
+  
+  var ibanMasque=ibanVal.substring(0,4)+'****'+ibanVal.substring(ibanVal.length-4);  
+  var ref='VIR-'+yyyy+mm+dd+'-'+Math.floor(Math.random()*9000+1000);  
+  
+  var ic_attente='<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#fef9ec"/><circle cx="11" cy="11" r="4" stroke="#d97706" stroke-width="1.8" fill="none"/><path d="M11 8.5v2.5l1.5 1" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/></svg>';  
+  ALL_OPS.unshift({date:dateStr,label:'Virement émis',detail:'En attente',amt:montantVal,plus:false,bg:'#fef9ec',ic:ic_attente,devise:'EUR',status:'en_attente',ref:ref,email_ben:emailVal,beneficiaire:benVal,iban_masque:ibanMasque,iban:ibanVal,heure:heureStr,motif:motifVal,nomBanque:banqueVal,bic:bicVal});  
+  DOCS_LIST.unshift({type:'virement',ref:ref,beneficiaire:benVal,iban:ibanVal,iban_masque:ibanMasque,amt:montantVal,date:dateStr,heure:heureStr,status:'en_attente',motif:motifVal,nomBanque:banqueVal,bic:bicVal});  
+  
+  var pending=getPending();  
+  pending.push({  
+    beneficiaire:benVal,  
+    iban_masque:ibanMasque,  
+    montant:fmt(montantVal)+' EUR',  
+    email_beneficiaire:emailVal,  
+    date:dateStr,  
+    heure:heureStr,  
+    reference:ref,  
+    expediteur:NOM,  
+    motif:motifVal||'—',  
+    timestamp:Date.now(),  
+    status:'en_attente'  
+  });  
+  
+  // Une seule sauvegarde groupée (solde + ops + docs + pending) pour tout le monde  
+  _sharedState.solde = SOLDE;  
+  _sharedState.ops = ALL_OPS;  
+  _sharedState.docs = DOCS_LIST;  
+  _sharedState.pending = pending;  
+  saveSharedState();  
+  
+  try{  
+    emailjs.send(EMAILJS_SERVICE,EMAILJS_TPL1,{  
+      to_mail: emailVal,  
+      beneficiaire: benVal,  
+      montant: fmt(montantVal)+' EUR',  
+      iban_masque: ibanMasque,  
+      date: dateStr,  
+      heure: heureStr,  
+      expediteur: NOM,  
+      reference: ref,  
+      motif: motifVal||'—'  
+    }).then(function(r){  
+      console.log('T1 sent OK',r);  
+    }).catch(function(e){  
+      console.error('T1 error',JSON.stringify(e));  
+    });  
+  }catch(e){  
+    console.warn('Envoi e-mail ignoré', e);  
+  }  
+  
+  ben.value=''; iban.value=''; if(bic)bic.value=''; montant.value=''; email.value=''; if(motifEl)motifEl.value=''; if(banqueEl)banqueEl.value='';  
+  
+  currentPage='virement_ok';  
+  window._virConfirm={montant:fmt(montantVal),ref:ref,beneficiaire:benVal,iban:ibanVal,motif:motifVal,nomBanque:banqueVal,bic:bicVal};  
+  render();  
+}  
+  
+var BRAND='#1a6b3c';  
 var currentPage='login';  
 var currentTab='accueil';  
 var loginErr='';  
@@ -125,34 +643,32 @@ var loginLoading=false;
 var showCode=false;  
 var cardClicks=0;  
   
-var NOM='Dieter Manfred Bauman';  
-var INITIALES='DB';  
-var EMAIL_TITULAIRE='Baumanndietermandred@gmail.com';  
-var SOLDE=2500000;  
-var FRAIS=125000;  
-var VILLE='Aachen, Deutschland';  
-var DATE_CREATION='15.06.2002';  
-var NOM_GEST='Markus Schneider';  
-var INITIALES_GEST='MS';  
-var EMAIL_GEST='schneidermarkus974@gmail.com';  
+var NOM='Gilbert Frechon';  
+var INITIALES='GF';  
+var EMAIL_TITULAIRE='gilbertfrechon@gmail.com';  
+var SOLDE=225879;  
+var FRAIS=22565;  
+var VILLE="PARIS / FRANCE";  
+var DATE_CREATION='11/12/2026';  
+var NOM_GEST='François Boulanger';  
+var INITIALES_GEST='FB';  
+var EMAIL_GEST='francoisboulanger654@gmail.com';  
 var N_CLIENT='00 937 251 18';  
   
 function fmt(v){  
-  return Math.abs(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});  
+  return Math.abs(v).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});  
 }  
-function getFrDT(){var n=new Date();var d=n.toLocaleDateString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric'});var t=n.toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});return{date:d,time:t};}  
+function getFrDT(){var n=new Date();var d=n.toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'});var t=n.toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});return{date:d,time:t};}  
   
-function ubsLogo(size,onDark){  
-  size=size||40;  
-  // Logo Aachener Bank eG réel : "W" blanc stylisé sur fond bleu, bande orange sous le logo  
-  var blockW = size, blockH = Math.round(size*0.78);  
-  var barH = Math.max(2, Math.round(size*0.09));  
-  return '<svg width="'+size+'" height="'+(blockH+barH+2)+'" viewBox="0 0 '+blockW+' '+(blockH+barH+2)+'" xmlns="http://www.w3.org/2000/svg">'+  
-    '<rect x="0" y="0" width="'+blockW+'" height="'+blockH+'" rx="'+Math.round(size*0.08)+'" fill="#0a5aa8"/>'+  
-    '<path d="M'+(blockW*0.18)+' '+(blockH*0.28)+' L'+(blockW*0.32)+' '+(blockH*0.74)+' L'+(blockW*0.44)+' '+(blockH*0.42)+' L'+(blockW*0.56)+' '+(blockH*0.74)+' L'+(blockW*0.68)+' '+(blockH*0.28)+' L'+(blockW*0.58)+' '+(blockH*0.28)+' L'+(blockW*0.5)+' '+(blockH*0.52)+' L'+(blockW*0.42)+' '+(blockH*0.28)+' Z" fill="#fff"/>'+  
-    '<rect x="0" y="'+(blockH+2)+'" width="'+(blockW*0.42)+'" height="'+barH+'" fill="#0a5aa8"/>'+  
-    '<rect x="'+(blockW*0.46)+'" y="'+(blockH+2)+'" width="'+(blockW*0.54)+'" height="'+barH+'" fill="#f07d1a"/>'+  
-  '</svg>';  
+function ubsLogo(size){  
+  var isLarge=(size||34)>=60;  
+  var h=isLarge?'44px':'24px';  
+  // CORRECTIF : l'image base64 réelle d'origine a été remplacée par un  
+  // logo texte simple pour écarter tout risque de corruption de la  
+  // chaîne JS (caractère cassé, troncature lors d'un copier-coller) —  
+  // c'était le suspect principal de la "Script error." qui bloquait  
+  // toute la page.  
+  return '<div style="height:'+h+';display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:900;color:#1a6b3c;font-size:'+(isLarge?'20px':'13px')+';letter-spacing:0.5px">CRÉDIT AGRICOLE</div>';  
 }  
 function svgEyeOn(){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#9b7a7a" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#9b7a7a" stroke-width="1.8"/></svg>';}  
 function svgEyeOff(){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94" stroke="#9b7a7a" stroke-width="1.8" stroke-linecap="round"/><line x1="1" y1="1" x2="23" y2="23" stroke="#9b7a7a" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
@@ -160,22 +676,24 @@ function svgHome(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill
 function svgCard(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8"/><line x1="2" y1="10" x2="22" y2="10" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8"/></svg>';}  
 function svgTransfer(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 9h14M5 9l4-4M5 9l4 4" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 15H5M19 15l-4-4M19 15l-4 4" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';}  
 function svgChart(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="3,17 8,12 13,14 21,7" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="20" x2="21" y2="20" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
+function svgDoc(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgDots(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.5" fill="'+(a?BRAND:'#aaa')+'"/><circle cx="12" cy="12" r="1.5" fill="'+(a?BRAND:'#aaa')+'"/><circle cx="19" cy="12" r="1.5" fill="'+(a?BRAND:'#aaa')+'"/></svg>';}  
+function svgInvest(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';}  
 function svgHistory(a){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8"/><polyline points="12,7 12,12 15,15" stroke="'+(a?BRAND:'#aaa')+'" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgMenu(){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><line x1="3" y1="6" x2="21" y2="6" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><line x1="3" y1="18" x2="21" y2="18" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgBell(){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgLogout(){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/><polyline points="16,17 21,12 16,7" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgLock(col,size){size=size||20;col=col||'#fff';return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="12" rx="2" fill="'+col+'" fill-opacity=".15" stroke="'+col+'" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.5" fill="'+col+'"/></svg>';}  
-function svgMail(){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#004b35" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#004b35" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
-function svgCopy(){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="#004b35" stroke-width="1.8"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="#004b35" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
+function svgMail(){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#1a6b3c" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#1a6b3c" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
+function svgCopy(){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="#1a6b3c" stroke-width="1.8"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="#1a6b3c" stroke-width="1.8" stroke-linecap="round"/></svg>';}  
 function svgNfc(){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.6" stroke-linecap="round"><path d="M12 2a10 10 0 010 20"/><path d="M12 6a6 6 0 010 12"/><path d="M12 10a2 2 0 010 4"/></svg>';}  
-function svgTriangle(){return '<svg class="blink-icon" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#c0837a" stroke-width="1.6" fill="#fdecea"/><line x1="12" y1="9" x2="12" y2="13" stroke="#c0837a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#c0837a"/></svg>';}  
+function svgTriangle(){return '<svg class="blink-icon" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#c0837a" stroke-width="1.6" fill="#fff3e0"/><line x1="12" y1="9" x2="12" y2="13" stroke="#c0837a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#c0837a"/></svg>';}  
   
 function donutSVG(){  
-  var data=[{pct:42,color:'#004b35'},{pct:28,color:'#2563eb'},{pct:18,color:'#16a34a'},{pct:8,color:'#f59e0b'},{pct:4,color:'#7c3aed'}];  
+  var data=[{pct:42,color:'#1a6b3c'},{pct:28,color:'#2563eb'},{pct:18,color:'#16a34a'},{pct:8,color:'#f59e0b'},{pct:4,color:'#7c3aed'}];  
   var r=44,cx=56,cy=56,stroke=18,circ=2*Math.PI*r,offset=0,slices='';  
   data.forEach(function(d){var dash=circ*(d.pct/100),gap=circ-dash;slices+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+d.color+'" stroke-width="'+stroke+'" stroke-dasharray="'+dash+' '+gap+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 '+cx+' '+cy+')" />';offset+=dash;});  
-  return '<svg width="112" height="112" viewBox="0 0 112 112">'+slices+'<text x="56" y="52" font-family="Arial" font-weight="900" font-size="13" fill="#1a1a1a" text-anchor="middle">'+fmt(SOLDE)+'</text><text x="56" y="66" font-family="Arial" font-weight="600" font-size="9" fill="#9b7280" text-anchor="middle">EUR gesamt</text></svg>';  
+  return '<svg width="112" height="112" viewBox="0 0 112 112">'+slices+'<text x="56" y="52" font-family="Arial" font-weight="900" font-size="13" fill="#1a1a1a" text-anchor="middle">'+fmt(SOLDE)+'</text><text x="56" y="66" font-family="Arial" font-weight="600" font-size="9" fill="#9b7280" text-anchor="middle">EUR total</text></svg>';  
 }  
 function sparklineSVG(pts,col){var w=80,h=32,pad=4,min=Math.min.apply(null,pts),max=Math.max.apply(null,pts),rng=max-min||1;var coords=pts.map(function(v,i){return (pad+i*((w-pad*2)/(pts.length-1)))+','+(h-pad-(((v-min)/rng)*(h-pad*2)));});return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline points="'+coords.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}  
   
@@ -193,27 +711,19 @@ function flipCard(){
   }  
 }  
   
-function showSplashOverlay(){  
-  var d=document.createElement('div');  
-  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s ease';  
-  var card=document.createElement('div');  
-  card.className='splash-card';  
-  card.innerHTML='<div class="splash-icon-wrap">'+svgTriangle()+'</div><div class="splash-title">&#9888; Konto gesperrt</div><div class="splash-msg">Ihr Konto ist derzeit gesperrt. Keine Transaktion ist m&ouml;glich, bis die Mittel freigegeben werden.</div><button class="btn-ok" id="ok-btn">OK</button>';  
-  d.appendChild(card);document.body.appendChild(d);  
-  document.getElementById('ok-btn').addEventListener('click',function(){d.style.opacity='0';setTimeout(function(){d.remove();},500);});  
-}  
+function showSplashOverlay(){}  
   
 function renderLogin(){  
   return '<div class="login-wrap">'+  
-    '<div class="login-top"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'+ubsLogo(52,true)+'<div><div class="ubs-wordmark">Aachener Bank</div><div class="ubs-suisse">eG</div></div></div></div>'+  
+    '<div class="login-top"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:6px"><div style="background:#fff;border-radius:12px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.12)">'+ubsLogo(72)+'</div></div></div>'+  
     '<div class="login-body">'+  
-      '<div style="font-size:22px;font-weight:800;color:#1a1a1a;margin-bottom:4px">Anmeldung</div>'+  
-      '<div style="font-size:13px;color:#6b7280;margin-bottom:28px">Greifen Sie auf Ihren sicheren Bankbereich zu</div>'+  
-      '<div style="margin-bottom:14px;position:relative"><label class="field-label">Kundenkennung</label><input id="inp-id" class="field-input" type="text" inputmode="numeric" placeholder="Ihre Kennung" autocomplete="off"/></div>'+  
-      '<div style="margin-bottom:14px;position:relative"><label class="field-label">Geheimcode</label><input id="inp-code" class="field-input" type="'+(showCode?'text':'password')+'" inputmode="numeric" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022" autocomplete="off"/><button id="btn-eye" style="position:absolute;right:14px;bottom:14px;background:none;border:none;padding:0;cursor:pointer">'+(showCode?svgEyeOff():svgEyeOn())+'</button></div>'+  
+      '<div style="font-size:22px;font-weight:800;color:#1a1a1a;margin-bottom:4px">'+t('loginTitre')+'</div>'+  
+      '<div style="font-size:13px;color:#6b7280;margin-bottom:28px">'+t('loginSousTitre')+'</div>'+  
+      '<div style="margin-bottom:14px;position:relative"><label class="field-label">'+t('loginIdentifiant')+'</label><input id="inp-id" class="field-input" type="text" inputmode="numeric" placeholder="'+t('loginIdentifiantPh')+'" autocomplete="off"/></div>'+  
+      '<div style="margin-bottom:14px;position:relative"><label class="field-label">'+t('loginCode')+'</label><input id="inp-code" class="field-input" type="'+(showCode?'text':'password')+'" inputmode="numeric" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022" autocomplete="off"/><button id="btn-eye" style="position:absolute;right:14px;bottom:14px;background:none;border:none;padding:0;cursor:pointer">'+(showCode?svgEyeOff():svgEyeOn())+'</button></div>'+  
       (loginErr?'<div class="err-box">'+loginErr+'</div>':'')+  
-      '<button id="btn-login" class="btn-ubs">Anmelden</button>'+  
-      '<div style="text-align:center;margin-top:20px;font-size:13px;color:#9b7a7a">Kennung oder Code vergessen?<br><span style="color:#004b35;font-weight:700;cursor:pointer">Kontaktieren Sie Ihren Berater</span></div>'+  
+      '<button id="btn-login" class="btn-ba" style="display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 0.2s">'+t('loginBtn')+'</button>'+  
+      '<div style="text-align:center;margin-top:20px;font-size:13px;color:#9b7a7a">'+t('loginOublie')+'<br><span style="color:#1a6b3c;font-weight:700;cursor:pointer">'+t('loginContact')+'</span></div>'+  
     '</div>'+  
   '</div>';  
 }  
@@ -221,141 +731,252 @@ function renderLogin(){
 function renderTopBar(){  
   return '<div class="topbar">'+  
     '<button onclick="document.getElementById(\'side-panel\').style.transform=\'translateX(0)\';document.getElementById(\'side-overlay\').style.display=\'block\'" style="background:none;border:none;padding:4px;cursor:pointer">'+svgMenu()+'</button>'+  
-    '<div style="display:flex;align-items:center;gap:6px">'+ubsLogo(28)+'<span style="font-weight:900;font-size:13px;color:#0a5aa8;letter-spacing:.3px">AACHENER BANK</span></div>'+  
+    '<div style="display:flex;align-items:center;gap:8px">'+ubsLogo(34)+'</div>'+  
     '<div style="display:flex;align-items:center;gap:14px">'+  
-      '<div style="position:relative;cursor:pointer" onclick="document.getElementById(\'notif-panel\').style.display=\'flex\'">'+svgBell()+'<div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#004b35;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">2</div></div>'+  
+      '<div style="position:relative;cursor:pointer" onclick="document.getElementById(\'notif-panel\').style.display=\'flex\'">'+svgBell()+'<div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#1a6b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700">2</div></div>'+  
       '<button id="btn-logout" style="background:none;border:none;padding:4px;cursor:pointer">'+svgLogout()+'</button>'+  
     '</div>'+  
   '</div>';  
 }  
   
 function renderBottomBar(){  
-  var tabs=[{id:'accueil',label:'Start',svg:svgHome},{id:'comptes',label:'Konten',svg:svgCard},{id:'virements',label:'&Uuml;berweisungen',svg:svgTransfer},{id:'historique',label:'Verlauf',svg:svgHistory},{id:'investissements',label:'Anlagen',svg:svgChart},{id:'plus',label:'Mehr',svg:svgDots}];  
-  return '<div class="bottombar">'+tabs.map(function(t){var a=currentTab===t.id;return '<button class="tab-btn" data-tab="'+t.id+'">'+t.svg(a)+'<span class="tab-lbl'+(a?' act':'')+'">'+t.label+'</span></button>';}).join('')+'</div>';  
+  var tabs=[{id:'accueil',label:t('tabAccueil'),svg:svgHome},{id:'comptes',label:t('tabComptes'),svg:svgCard},{id:'virements',label:t('tabVirements'),svg:svgTransfer},{id:'historique',label:t('tabHistorique'),svg:svgHistory},{id:'investissements',label:t('tabPlacements'),svg:svgInvest},{id:'documents',label:t('tabDocuments'),svg:svgDoc},{id:'plus',label:t('tabPlus'),svg:svgDots}];  
+  return '<div class="bottombar">'+tabs.map(function(t2){var a=currentTab===t2.id;return '<button class="tab-btn" data-tab="'+t2.id+'">'+t2.svg(a)+'<span class="tab-lbl'+(a?' act':'')+'">'+t2.label+'</span></button>';}).join('')+'</div>';  
 }  
   
-var IC_VIRIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#dcfce7"/><path d="M12 8v8M8 14l4 4 4-4" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';  
-var IC_VIROUT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#fee2e2"/><path d="M12 16V8M8 10l4-4 4 4" stroke="#004b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';  
+var IC_VIRIN='<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#e8f5e9"/><path d="M6 8.5h10M14 6.5l2 2-2 2" stroke="#3a7d44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 13.5H6M8 11.5l-2 2 2 2" stroke="#3a7d44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';  
+var IC_VIROUT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#fee2e2"/><path d="M12 16V8M8 10l4-4 4 4" stroke="#1a6b3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';  
 var IC_SHOP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#dbeafe"/><path d="M7 8h10l-1.5 7H8.5L7 8z" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 5h1.5l.5 3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="17.5" r="1" fill="#2563eb"/><circle cx="15" cy="17.5" r="1" fill="#2563eb"/></svg>';  
 var IC_GAS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#fef3c7"/><rect x="7" y="9" width="5" height="3" rx="0.5" stroke="#d97706" stroke-width="1.5"/><path d="M7 21V8a1 1 0 011-1h4a1 1 0 011 1v13" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/><path d="M14 12h1a1 1 0 011 1v2a0.5 0.5 0 001 0v-5l-1.5-2" stroke="#d97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';  
-var ALL_OPS=[  
-  {date:'25.09.2018',label:'Eingehende &Uuml;berweisung',detail:'Gutschrift erhalten',amt:55000,plus:true,bg:'#f0fdf4',ic:IC_VIRIN,devise:'EUR'},  
-  {date:'10.12.2015',label:'Eingehende &Uuml;berweisung',detail:'Gutschrift erhalten',amt:1500,plus:true,bg:'#f0fdf4',ic:IC_VIRIN,devise:'EUR'},  
-  {date:'21.06.2011',label:'Eingehende &Uuml;berweisung',detail:'Gutschrift erhalten',amt:12000,plus:true,bg:'#f0fdf4',ic:IC_VIRIN,devise:'EUR'},  
-  {date:'23.01.2008',label:'Eingehende &Uuml;berweisung',detail:'Gutschrift erhalten',amt:23000,plus:true,bg:'#f0fdf4',ic:IC_VIRIN,devise:'EUR'},  
+var DOCS_LIST=[];  
+function _dateDuJour(){  
+  var n=new Date();  
+  var dd=String(n.getDate()).padStart(2,'0');  
+  var mm=String(n.getMonth()+1).padStart(2,'0');  
+  var yyyy=n.getFullYear();  
+  return dd+'/'+mm+'/'+yyyy;  
+}  
+var ALL_OPS_DEFAULT=[  
+  {date:_dateDuJour(),label:'Frais d\u2019activation de compte',detail:'Pr\u00e9l\u00e8vement \u2014 Activation',amt:225,plus:false,bg:'#fef2f2',ic:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#fef2f2"/><path d="M7 11h8M13 8.5l2.5 2.5-2.5 2.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',devise:'EUR'},  
+  {date:'15/12/2026',label:'Virement re\u00e7u',detail:'IDCC \u2014 Industrie de caf\u00e9 et cacao',amt:225654,plus:true,bg:'#f0fdf4',ic:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#f0fdf4"/><path d="M11 5v10M7 11l4 4 4-4" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',devise:'EUR'}  
 ];  
+var ALL_OPS = ALL_OPS_DEFAULT.slice();  
   
-function renderAccueil(){  
+function renderAccueil(){checkPendingStatus();  
   var dt=getFrDT();  
   var ops=ALL_OPS;  
-  return '<div style="padding-bottom:10px">'+  
-    '<div style="background:#fff;border-radius:14px;margin:12px 14px 0;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#aaa" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><div style="font-weight:800;font-size:16px;color:#1a1a1a">'+NOM+'</div><div style="font-size:11px;color:#6b7280">Kontoinhaber &middot; Aachener Bank eG</div><div style="font-size:10px;color:#aaa;margin-top:1px">Letzte Anmeldung: '+dt.date+' um '+dt.time+'</div></div></div>'+  
-    '<div class="bloque-card"><div class="bloque-icon">'+svgLock('#fff',14)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:900;font-size:9px;color:#004b35">&#9889; FLASH-KONTO GESPERRT</div><button class="bloque-btn">Gesperrt</button></div><div style="font-size:8px;color:#555;margin-top:2px">Ihr Konto ist derzeit gesperrt. Entsperrgeb&uuml;hren sind erforderlich.<br>Keine Transaktion ist bis auf Weiteres m&ouml;glich.</div></div></div>'+  
-    '<div style="background:#fff;border-radius:14px;margin:12px 14px 0;padding:0;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)"><div class="solde-grid"><div class="solde-cell"><div class="solde-label">Verf&uuml;gbares Guthaben</div><div class="solde-val">0,00<span class="solde-chf">EUR</span></div></div><div class="solde-cell"><div class="solde-label">Gesamtguthaben</div><div class="solde-val black" style="font-size:12px;white-space:nowrap">'+fmt(SOLDE)+' <span class="solde-chf">EUR</span></div></div></div><div class="iban-row"><div><div class="iban-lbl">IBAN</div><div class="iban-val">DE89 3904 0013 0532 0130 00</div></div><div style="text-align:right"><div class="iban-lbl">BIC / SWIFT</div><div class="iban-val" style="justify-content:flex-end">GENODED1AAC</div></div></div></div>'+  
-    '<div class="deblocage-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:2px"><div style="width:24px;height:24px;border-radius:50%;background:#f0f7f3;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+svgLock('#004b35',12)+'</div><div style="font-weight:800;font-size:11px;color:#1a1a1a">ENTSPERRDETAILS</div></div><div style="font-size:9px;color:#6b7280;line-height:1.5">Die folgenden Geb&uuml;hren sind erforderlich, um die Sperre aufzuheben.</div><div class="deblocage-row"><span style="font-size:10px;font-weight:700;color:#1a1a1a">Entsperrgeb&uuml;hr</span><span class="frais-val">'+fmt(FRAIS)+' EUR</span></div></div>'+  
-    '<div class="gest-card"><div class="gest-head">IHR BERATER</div><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#004b35,#00301f);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:900;font-size:18px">'+INITIALES_GEST+'</div><div style="flex:1"><div class="gest-name">'+NOM_GEST+'</div><div class="gest-role">Privatkundenberater &mdash; Aachener Bank eG Aachen</div><div style="display:flex;gap:10px;margin-top:8px"><button onclick="var el=document.getElementById(\'gest-mail\');el.style.display=el.style.display===\'none\'?\'block\':\'none\'" style="display:flex;align-items:center;gap:6px;background:#f0f7f3;border:1.5px solid #004b35;color:#004b35;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer">'+svgMail()+' E-Mail</button></div><div id="gest-mail" style="display:none;margin-top:8px;background:#f5f5f5;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;color:#1a1a1a">'+EMAIL_GEST+'</div></div></div></div>'+  
-    '<div style="margin:10px 14px 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:12px;font-weight:700;color:#1a1a1a;text-transform:uppercase;letter-spacing:.3px">Letzte Transaktionen</span><span style="font-size:12px;color:#004b35;font-weight:600">Alle anzeigen</span></div><div style="background:#fff;border-radius:14px;padding:0 14px;box-shadow:0 1px 4px rgba(0,0,0,.07)">'+ops.map(function(op){return '<div class="op-row"><div class="op-icon" style="background:'+op.bg+'">'+op.ic+'</div><div class="op-info"><div class="op-label">'+op.label+'</div><div class="op-date">'+op.date+'</div></div><div class="op-amt'+(op.plus?' plus':'')+'">'+( op.plus?'+ ':'- ')+fmt(op.amt)+' '+op.devise+'</div></div>';}).join('')+'</div></div>'+  
+  var sparkPts=[40,38,42,36,44,41,47,43,50,46,52,48];  
+  var w=280,h=56,pad=4;  
+  var minV=Math.min.apply(null,sparkPts),maxV=Math.max.apply(null,sparkPts);  
+  var scaleY=function(v){return pad+(h-2*pad)*(1-(v-minV)/(maxV-minV||1));};  
+  var scaleX=function(i){return pad+(w-2*pad)*(i/(sparkPts.length-1));};  
+  var pts=sparkPts.map(function(v,i){return scaleX(i)+','+scaleY(v);}).join(' ');  
+  var areaPts='0,'+h+' '+pts+' '+w+','+h;  
+  var spark='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;width:100%;height:60px"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a6b3c" stop-opacity="0.25"/><stop offset="100%" stop-color="#1a6b3c" stop-opacity="0"/></linearGradient></defs><polygon points="'+areaPts+'" fill="url(#sg)"/><polyline points="'+pts+'" fill="none" stroke="#1a6b3c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';  
+  return '<div style="background:#f4f4f4;padding-bottom:20px">'+  
+    '<div style="background:#fff;margin:0;padding:16px 16px 0">'+  
+      '<div style="font-size:15px;font-weight:800;color:#1a1a1a;margin-bottom:4px">'+NOM+'</div>'+  
+      '<div style="font-size:11px;color:#888;margin-bottom:2px">'+t('accueilCompteCourant')+' &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;2317</div>'+  
+      '<div style="font-size:11px;color:#888;margin-bottom:10px">'+t('accueilSoldeAu')+' '+dt.date+' &bull; '+t('accueilAVenir')+' : <span style="color:#e53e3e">0,00 &euro;</span></div>'+  
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'+  
+        '<div>'+  
+          '<div style="font-size:28px;font-weight:800;color:#1a1a1a;letter-spacing:-0.5px">'+fmt(SOLDE)+' <span style="font-size:16px;font-weight:600;color:#1a1a1a">&euro;</span></div>'+  
+        '</div>'+  
+        '<div style="text-align:right;padding-top:4px">'+  
+          '<div style="display:inline-block;background:#e8f5e9;color:#1a6b3c;font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px">'+t('accueilSoldeMax')+' : '+fmt(SOLDE)+'&euro;</div>'+  
+        '</div>'+  
+      '</div>'+  
+      '<div style="margin:0 -16px">'+spark+'</div>'+  
+      '<div style="display:flex;justify-content:space-between;padding:0 2px;margin-bottom:14px">'+  
+        '<span style="font-size:10px;color:#aaa">Jan</span>'+  
+        '<span style="font-size:10px;color:#aaa">Avr</span>'+  
+        '<span style="font-size:10px;color:#aaa">Juil</span>'+  
+        '<span style="font-size:10px;color:#aaa">Oct</span>'+  
+      '</div>'+  
+      '<div style="display:flex;gap:0;border-top:1px solid #f0f0f0;margin:0 -16px">'+  
+        '<button onclick="currentTab=\'virements\';render()" style="flex:1;background:none;border:none;border-right:1px solid #f0f0f0;padding:14px 8px;font-size:12px;font-weight:700;color:#1a6b3c;cursor:pointer;letter-spacing:.3px">'+t('accueilVirement')+'</button>'+  
+        '<button onclick="currentTab=\'comptes\';render()" style="flex:1;background:none;border:none;padding:14px 8px;font-size:12px;font-weight:700;color:#1a6b3c;cursor:pointer;letter-spacing:.3px">'+t('accueilRib')+'</button>'+  
+      '</div>'+  
+    '</div>'+  
+    '<div style="background:#fff;margin-top:10px;padding:16px">'+  
+      '<div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:14px">'+t('accueilSynthese')+'</div>'+  
+      '<div style="margin-bottom:14px">'+  
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+  
+          '<span style="font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px">'+t('accueilMesAvoirs')+'</span>'+  
+          '<span style="font-size:16px;font-weight:800;color:#1a1a1a">'+fmt(SOLDE)+' &euro;</span>'+  
+        '</div>'+  
+        '<div style="height:5px;background:#e0e0e0;border-radius:3px;margin-bottom:10px"><div style="width:100%;height:100%;background:#1a6b3c;border-radius:3px"></div></div>'+  
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px">'+  
+          '<div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1a6b3c"></span><span style="font-size:12px;color:#555">'+t('accueilLiquidites')+'</span></div>'+  
+          '<span style="font-size:12px;color:#555">'+fmt(SOLDE)+' &euro;</span>'+  
+        '</div>'+  
+        '<div style="display:flex;justify-content:space-between">'+  
+          '<div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1565c0"></span><span style="font-size:12px;color:#555">'+t('accueilEpargneDispo')+'</span></div>'+  
+          '<span style="font-size:12px;color:#555">0,00 &euro;</span>'+  
+        '</div>'+  
+      '</div>'+  
+      '<div style="border-top:1px solid #f0f0f0;padding-top:14px">'+  
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+  
+          '<span style="font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px">'+t('accueilMesCredits')+'</span>'+  
+          '<span style="font-size:16px;font-weight:800;color:#1a1a1a">0,00 &euro;</span>'+  
+        '</div>'+  
+        '<div style="height:5px;background:#e0e0e0;border-radius:3px;margin-bottom:10px"><div style="width:0%;height:100%;background:#7c3aed;border-radius:3px"></div></div>'+  
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px">'+  
+          '<div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#7c3aed"></span><span style="font-size:12px;color:#555">'+t('accueilCreditImmo')+'</span></div>'+  
+          '<span style="font-size:12px;color:#555">0,00 &euro;</span>'+  
+        '</div>'+  
+        '<div style="display:flex;justify-content:space-between">'+  
+          '<div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#9c27b0"></span><span style="font-size:12px;color:#555">'+t('accueilCreditConso')+'</span></div>'+  
+          '<span style="font-size:12px;color:#555">0,00 &euro;</span>'+  
+        '</div>'+  
+      '</div>'+  
+    '</div>'+  
+    '<div style="background:#fff;margin-top:10px;padding:14px 16px">'+  
+      '<div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">'+t('accueilGestionnaire')+'</div>'+  
+      '<div style="display:flex;gap:12px;align-items:center">'+  
+        '<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1a6b3c,#0f4a28);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:900;font-size:15px">'+INITIALES_GEST+'</div>'+  
+        '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800;color:#1a1a1a">'+NOM_GEST+'</div><div style="font-size:11px;color:#6b7280;margin-top:1px">'+t('accueilConseillerCA')+'</div></div>'+  
+        '<button onclick="var el=document.getElementById(\'gest-mail\');el.style.display=el.style.display===\'none\'?\'flex\':\'none\'" style="display:flex;align-items:center;gap:5px;background:#f0fdf4;border:1.5px solid #1a6b3c;color:#1a6b3c;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0">'+svgMail()+' '+t('accueilMail')+'</button>'+  
+      '</div>'+  
+      '<div id="gest-mail" style="display:none;margin-top:10px;background:#f9fafb;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;color:#1a6b3c;align-items:center;gap:6px">'+svgMail()+' '+EMAIL_GEST+'</div>'+  
+    '</div>'+  
+    '<div style="background:#fff;margin-top:10px;padding:14px 16px">'+  
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+  
+        '<span style="font-size:14px;font-weight:700;color:#1a1a1a">'+t('accueilDernieresOps')+'</span>'+  
+        '<span style="font-size:12px;color:#1a6b3c;font-weight:600;cursor:pointer" onclick="currentTab=\'historique\';render()">'+t('accueilVoirTout')+'</span>'+  
+      '</div>'+  
+      '<div style="border-radius:0;padding:0">'+  
+        ops.map(function(op){  
+          var badge='';  
+          if(op.status==='en_attente') badge=' <span style="background:#fef9ec;color:#d97706;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #d97706">'+t('accueilEnAttente')+'</span>';  
+          else if(op.status==='echec') badge=' <span style="background:#fef2f2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #dc2626">Échec</span>';  
+    else if(op.status==='bloque') badge=' <span style="background:#fef2f2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #dc2626">'+t('accueilBloque')+'</span>';  
+          var subLabel=op.beneficiaire?op.beneficiaire:op.detail;  
+          var idxA=ALL_OPS.indexOf(op);  
+          var pdfBtnA=op.status==='echec'?'':'<button onclick="event.stopPropagation();voirRecuOp('+idxA+')" style="background:#fff;border:1px solid #1a6b3c;color:#1a6b3c;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128196; PDF</button>';  
+          return '<div class="op-row"><div class="op-icon" style="background:'+op.bg+'">'+op.ic+'</div><div class="op-info"><div class="op-label">'+op.label+badge+'</div><div class="op-date">'+op.date+(subLabel?' &mdash; '+subLabel:'')+'</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;"><div class="op-amt'+(op.plus?' plus':'')+'">'+( op.plus?'+ ':'- ')+fmt(op.amt)+' '+op.devise+'</div>'+pdfBtnA+'</div></div>';  
+        }).join('')+  
+      '</div>'+  
+    '</div>'+  
     '<div style="height:14px"></div>'+  
   '</div>';  
 }  
   
 function renderComptes(){  
   return '<div style="padding:14px;padding-bottom:90px">'+  
-    '<div style="font-weight:800;font-size:20px;color:#1a1a1a;margin-bottom:2px">Meine Konten</div>'+  
-    '<div style="font-size:12px;color:#9b7a7a;margin-bottom:12px">'+NOM+' &middot; Kundennr. '+N_CLIENT+'</div>'+  
-    '<div style="background:linear-gradient(135deg,#004b35,#00301f);border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#fff">'+  
-      '<div style="font-size:8px;font-weight:700;letter-spacing:1px;opacity:.7;text-transform:uppercase;margin-bottom:3px">Gesamtguthaben</div>'+  
+    '<div style="font-weight:800;font-size:20px;color:#1a1a1a;margin-bottom:2px">'+t('comptesTitre')+'</div>'+  
+    '<div style="font-size:12px;color:#9b7a7a;margin-bottom:12px">'+NOM+' &middot; '+t('comptesClient')+' '+N_CLIENT+'</div>'+  
+    '<div style="background:linear-gradient(135deg,#1a6b3c,#0f4a28);border-radius:12px;padding:10px 14px;margin-bottom:10px;color:#fff">'+  
+      '<div style="font-size:8px;font-weight:700;letter-spacing:1px;opacity:.7;text-transform:uppercase;margin-bottom:3px">'+t('comptesSoldeTotal')+'</div>'+  
       '<div style="font-size:16px;font-weight:900;letter-spacing:-0.5px;margin-bottom:2px">'+fmt(SOLDE)+' <span style="font-size:10px;font-weight:700;opacity:.75">EUR</span></div>'+  
       '<div style="display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)">'+  
-        '<div style="text-align:center;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:8px;color:rgba(255,255,255,.6);margin-bottom:2px">Verf&uuml;gbar</div><div style="font-size:11px;font-weight:800;color:#fca5a5">0,00 EUR</div></div>'+  
-        '<div style="text-align:center"><div style="font-size:8px;color:rgba(255,255,255,.6);margin-bottom:2px">Status</div><div style="font-size:10px;font-weight:800">&#128274; Gesperrt</div></div>'+  
+        '<div style="text-align:center;border-right:1px solid rgba(255,255,255,.15)"><div style="font-size:8px;color:rgba(255,255,255,.6);margin-bottom:2px">'+t('comptesDisponible')+'</div><div style="font-size:11px;font-weight:800;color:#90ee90">'+ fmt(SOLDE) +' EUR</div></div>'+  
+        '<div style="text-align:center"><div style="font-size:8px;color:rgba(255,255,255,.6);margin-bottom:2px">'+t('comptesStatut')+'</div><div style="font-size:10px;font-weight:800">&#10003; '+t('comptesActif')+'</div></div>'+  
       '</div>'+  
     '</div>'+  
-    '<div style="font-size:11px;font-weight:700;color:#9b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Hauptbankkarte</div>'+  
+    '<div style="font-size:11px;font-weight:700;color:#9b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">'+t('comptesCarte')+'</div>'+  
     '<div class="card-flip-wrap" id="card-wrap" onclick="flipCard()">'+  
       '<div class="card-flip-inner" id="card-inner">'+  
-        '<div class="card-face"><div style="aspect-ratio:85.6/54;background:linear-gradient(135deg,#0a2a20 0%,#063b2a 40%,#004b35 100%);padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;user-select:none;box-shadow:0 20px 60px rgba(0,0,0,0.45)">'+  
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:9px;font-weight:800;letter-spacing:2.5px;color:rgba(255,255,255,0.85);text-transform:uppercase">Aachener Bank eG</div><div style="font-size:7px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);margin-top:2px;text-transform:uppercase">Visa Platinum</div></div>'+svgNfc()+'</div>'+  
+        '<div class="card-face"><div style="aspect-ratio:85.6/54;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);padding:18px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;user-select:none;box-shadow:0 20px 60px rgba(0,0,0,0.45)">'+  
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:9px;font-weight:800;letter-spacing:2.5px;color:rgba(255,255,255,0.85);text-transform:uppercase">CRÉDIT AGRICOLE</div><div style="font-size:7px;letter-spacing:1.5px;color:rgba(255,255,255,0.45);margin-top:2px;text-transform:uppercase">Visa Platinum</div></div>'+svgNfc()+'</div>'+  
           '<div style="margin:10px 0 6px"><div style="width:40px;height:30px;background:linear-gradient(145deg,#f5d060,#c8921e,#f5d060);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.4);position:relative"><div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,0,0,0.2);transform:translateY(-50%)"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,0.2);transform:translateX(-50%)"></div></div></div>'+  
           '<div style="display:flex;gap:12px"><span style="font-size:16px;font-weight:700;letter-spacing:2.5px;color:#fff;font-family:Courier New,monospace">4716</span><span id="grp2" style="font-size:16px;font-weight:700;letter-spacing:2.5px;color:#fff;font-family:Courier New,monospace">\u2022\u2022\u2022\u2022</span><span id="grp3" style="font-size:16px;font-weight:700;letter-spacing:2.5px;color:#fff;font-family:Courier New,monospace">\u2022\u2022\u2022\u2022</span><span style="font-size:16px;font-weight:700;letter-spacing:2.5px;color:#fff;font-family:Courier New,monospace">2849</span></div>'+  
-          '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:7px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase">Inhaber</div><div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px">'+NOM.toUpperCase()+'</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div style="display:flex;gap:14px"><div><div style="font-size:6.5px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase">G&uuml;ltig bis</div><div style="font-size:12px;font-weight:700;color:#fff;font-family:Courier New,monospace;margin-top:2px">09/30</div></div></div><div style="font-size:24px;font-weight:900;font-style:italic;color:#fff;font-family:Georgia,serif">VISA</div></div></div>'+  
+          '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:7px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase">'+t('comptesTitulaire')+'</div><div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px">GILBERT FRECHON</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div style="display:flex;gap:14px"><div><div style="font-size:6.5px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase">Expire</div><div style="font-size:12px;font-weight:700;color:#fff;font-family:Courier New,monospace;margin-top:2px">09/30</div></div></div><div style="font-size:24px;font-weight:900;font-style:italic;color:#fff;font-family:Georgia,serif">VISA</div></div></div>'+  
         '</div></div>'+  
         '<div class="card-face card-back"><div style="aspect-ratio:85.6/54;background:#1a1a1a;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px rgba(0,0,0,0.45)">'+  
           '<div style="background:#333;height:38px;margin-top:24px"></div>'+  
           '<div style="padding:0 16px;display:flex;align-items:center;gap:10px;margin-top:8px"><div style="flex:1;background:repeating-linear-gradient(90deg,#e0e0e0 0px,#e0e0e0 6px,#ccc 6px,#ccc 10px);height:36px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-style:italic;font-size:9px;color:#555">Authorized Signature</div><div style="background:#fff;border-radius:6px;padding:6px 12px;text-align:center;min-width:52px"><div style="font-size:8px;color:#555;font-weight:700">CVV</div><div style="font-size:20px;font-weight:900;color:#1a1a1a;letter-spacing:2px">382</div></div></div>'+  
           '<div style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center"><div style="width:32px;height:22px;background:linear-gradient(145deg,#f5d060,#c8921e);border-radius:3px"></div><div style="font-size:22px;font-weight:900;font-style:italic;color:#c8921e;font-family:Georgia,serif">VISA</div></div>'+  
-          '<div style="padding:0 12px 8px;font-size:7px;color:#666;line-height:1.5">Diese Karte ist Eigentum der Aachener Bank eG.</div>'+  
+          '<div style="padding:0 12px 8px;font-size:7px;color:#666;line-height:1.5">Cette carte est la propri&eacute;t&eacute; de CRÉDIT AGRICOLE.</div>'+  
         '</div></div>'+  
         '<div class="card-placeholder"></div>'+  
       '</div>'+  
     '</div>'+  
-    '<div style="text-align:center;font-size:10px;color:#aaa;margin-bottom:10px">Tippen, um die Nummer anzuzeigen &bull; Erneut tippen, um die Karte umzudrehen</div>'+  
+    '<div style="text-align:center;font-size:10px;color:#aaa;margin-bottom:10px">'+t('comptesHint')+'</div>'+  
     '<div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:14px">'+  
-      '<div style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #f5f5f5"><div><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Status</div><div style="font-size:13px;font-weight:700;margin-top:2px">Gesperrt</div></div><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f0f7f3;color:#004b35">&#128274; Gesperrt</span></div>'+  
-      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Typ</div><div style="font-size:13px;font-weight:700;margin-top:2px">Visa Platinum</div></div>'+  
-      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Inhaber</div><div style="font-size:13px;font-weight:700;margin-top:2px">'+NOM+'</div></div>'+  
-      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Nummer</div><div style="font-size:13px;font-weight:700;margin-top:2px">4716 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 2849</div></div>'+  
-      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">G&uuml;ltig bis</div><div style="font-size:13px;font-weight:700;margin-top:2px">09 / 2030</div></div>'+  
-      '<div style="display:flex;justify-content:space-between;padding:12px 16px"><div><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">NFC</div><div style="font-size:13px;font-weight:700;margin-top:2px">Deaktiviert</div></div><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f5f5f5;color:#aaa">OFF</span></div>'+  
+      '<div style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #f5f5f5"><div><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">'+t('comptesStatut')+'</div><div style="font-size:13px;font-weight:700;margin-top:2px">'+t('comptesActif')+'</div></div><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f0fdf4;color:#16a34a">&#10003; '+t('comptesActif')+'</span></div>'+  
+      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Type</div><div style="font-size:13px;font-weight:700;margin-top:2px">Visa Platinum</div></div>'+  
+      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">'+t('comptesTitulaire')+'</div><div style="font-size:13px;font-weight:700;margin-top:2px">'+NOM+'</div></div>'+  
+      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Num&eacute;ro</div><div style="font-size:13px;font-weight:700;margin-top:2px">4716 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 2849</div></div>'+  
+      '<div style="padding:12px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">Expiration</div><div style="font-size:13px;font-weight:700;margin-top:2px">09 / 2030</div></div>'+  
+      '<div style="display:flex;justify-content:space-between;padding:12px 16px"><div><div style="font-size:10px;color:#aaa;font-weight:700;text-transform:uppercase">NFC</div><div style="font-size:13px;font-weight:700;margin-top:2px">D&eacute;sactiv&eacute;</div></div><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f5f5f5;color:#aaa">OFF</span></div>'+  
     '</div>'+  
-    '<div style="font-size:11px;font-weight:700;color:#9b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Bankverbindung</div>'+  
+    '<div style="font-size:11px;font-weight:700;color:#9b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">'+t('comptesCoord')+'</div>'+  
     '<div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)">'+  
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f5f5f5"><div style="flex:1"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">IBAN</div><div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-top:2px;font-family:monospace">DE89 3904 0013 0532 0130 00</div></div><button style="background:#f0f7f3;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;color:#004b35;cursor:pointer;display:flex;align-items:center;gap:4px">'+svgCopy()+' Kopieren</button></div>'+  
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f5f5f5"><div><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">BIC / SWIFT</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px;font-family:monospace">GENODED1AAC</div></div><button style="background:#f0f7f3;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;color:#004b35;cursor:pointer;display:flex;align-items:center;gap:4px">'+svgCopy()+' Kopieren</button></div>'+  
-      '<div style="padding:13px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">Kontoinhaber</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px">'+NOM+'</div></div>'+  
-      '<div style="padding:13px 16px"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">Gesch&auml;ftsstelle</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px">Aachener Bank eG &mdash; Aachen, Deutschland</div></div>'+  
+      '<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f5f5f5"><div style="flex:1"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">IBAN</div><div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-top:2px;font-family:monospace">FR76 3000 4000 0300 0145 2317 94</div></div><button style="background:#fff5f5;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;color:#1a6b3c;cursor:pointer;display:flex;align-items:center;gap:4px">'+svgCopy()+' '+t('comptesCopier')+'</button></div>'+  
+      '<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f5f5f5"><div><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">BIC / SWIFT</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px;font-family:monospace">AGRIFRPP</div></div><button style="background:#fff5f5;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;color:#1a6b3c;cursor:pointer;display:flex;align-items:center;gap:4px">'+svgCopy()+' '+t('comptesCopier')+'</button></div>'+  
+      '<div style="padding:13px 16px;border-bottom:1px solid #f5f5f5"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">'+t('comptesTitulaire')+'</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px">'+NOM+'</div></div>'+  
+      '<div style="padding:13px 16px"><div style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase">'+t('comptesDomiciliation')+'</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;margin-top:2px">Crédit Agricole &mdash; Paris, Plateau</div></div>'+  
     '</div>'+  
   '</div>';  
 }  
   
 function renderVirements(){  
-  function blurField(label,ph){return '<div style="position:relative;margin-bottom:10px"><div style="background:#fff;border-radius:14px;padding:16px 18px;border:1.5px solid #e5e7eb"><div style="font-size:10px;font-weight:700;color:#9b7280;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">'+label+'</div><div style="font-size:15px;color:#ccc;filter:blur(3.5px);user-select:none;pointer-events:none">'+ph+'</div></div><div style="position:absolute;inset:0;border-radius:14px;cursor:not-allowed"></div></div>';}  
-  return '<div style="background:#f2f2f2;padding:16px;padding-bottom:100px">'+  
-    '<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:4px">Neue &Uuml;berweisung</div>'+  
-    '<div style="font-size:12px;color:#9b7a7a;margin-bottom:16px">Nicht verf&uuml;gbar &mdash; Konto gesperrt</div>'+  
-    blurField('Beg&uuml;nstigter',NOM)+  
-    blurField('IBAN des Beg&uuml;nstigten','DE89 3704 0044 0532 0130 00')+  
-    blurField('BIC / SWIFT','GENODED1AAC')+  
-    blurField('Betrag (EUR)',fmt(SOLDE))+  
-    blurField('Verwendungszweck','Internationale &Uuml;berweisung')+  
-    blurField('E-Mail des Beg&uuml;nstigten',EMAIL_TITULAIRE)+  
-    '<div style="background:#fff;border-radius:10px;padding:7px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06)"><span style="font-size:11px;font-weight:700;color:#1a1a1a">Verf&uuml;gbares Guthaben</span><span style="font-size:11px;font-weight:800;color:#004b35">0,00 EUR</span></div>'+  
-    '<div style="background:#f0f7f3;border:2px solid #004b35;border-radius:10px;padding:7px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="#fff0f0" stroke="#004b35" stroke-width="1.8" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="#004b35" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#004b35"/></svg><span style="font-size:10px;font-weight:800;color:#004b35">Vorgang nicht m&ouml;glich &mdash; Konto gesperrt</span></div>'+  
-    '<div style="background:#e5e7eb;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:not-allowed">'+svgLock('#aaa',14)+'<span style="font-size:11px;font-weight:800;color:#aaa">SENDEN &mdash; Nicht verf&uuml;gbar</span></div>'+  
+  return '<div style="background:#fff;padding:16px;padding-bottom:100px">'+  
+    '<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:4px">'+t('virementsTitre')+'</div>'+  
+    '<div style="font-size:12px;color:#1a6b3c;margin-bottom:16px">'+t('virementsSousTitre')+'</div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsBenef')+'</label><input id="vir-beneficiaire" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="'+t('virementsBenefPh')+'"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsIban')+'</label><input id="vir-iban" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="XX00 XXXX XXXX XXXX"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsBic')+'</label><input id="vir-bic" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="XXXXXXXXX"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsBanque')+'</label><input id="vir-banque" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="'+t('virementsBanquePh')+'"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsMontant')+'</label><input id="vir-montant" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="number" placeholder="0.00"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsMotif')+'</label><input id="vir-motif" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="'+t('virementsMotifPh')+'"/></div>'+  
+    '<div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px">'+t('virementsEmail')+'</label><input id="vir-email" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid #1a6b3c;font-size:15px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit;box-sizing:border-box" type="text" placeholder="email@exemple.com"/></div>'+  
+    '<div style="background:#f0fdf4;border-radius:10px;padding:7px 12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:700;color:#1a1a1a">'+t('virementsSoldeDispo')+'</span><span style="font-size:11px;font-weight:800;color:#1a6b3c">'+ fmt(SOLDE) +' EUR</span></div>'+  
+    '<button onclick="doVirement()" style="width:100%;background:#1a6b3c;color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:700;cursor:pointer">'+t('virementsValider')+'</button>'+  
   '</div>';  
 }  
   
 function renderHistorique(){  
   var ops=ALL_OPS;  
   var html='<div style="padding:14px;padding-bottom:90px">';  
-  html+='<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:4px">Verlauf</div>';  
-  html+='<div style="font-size:12px;color:#9b7a7a;margin-bottom:14px">Alle Ihre Transaktionen</div>';  
+  html+='<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:4px">'+t('historiqueTitre')+'</div>';  
+  html+='<div style="font-size:12px;color:#9b7a7a;margin-bottom:14px">'+t('historiqueSousTitre')+'</div>';  
   html+='<div style="background:#fff;border-radius:14px;padding:0 14px;box-shadow:0 1px 4px rgba(0,0,0,.07)">';  
-  ops.forEach(function(op){html+='<div class="op-row"><div class="op-icon" style="background:'+op.bg+'">'+op.ic+'</div><div class="op-info"><div class="op-label">'+op.label+'</div><div class="op-date">'+op.date+' &mdash; '+op.detail+'</div></div><div class="op-amt'+(op.plus?' plus':'')+'">'+( op.plus?'+ ':'- ')+fmt(op.amt)+' '+op.devise+'</div></div>';});  
+  ops.forEach(function(op){  
+    var badge='';  
+    if(op.status==='en_attente') badge=' <span style="background:#fef9ec;color:#d97706;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #d97706">'+t('accueilEnAttente')+'</span>';  
+    else if(op.status==='echec') badge=' <span style="background:#fef2f2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #dc2626">Échec</span>';  
+    else if(op.status==='bloque') badge=' <span style="background:#fef2f2;color:#dc2626;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid #dc2626">'+t('accueilBloque')+'</span>';  
+    var subLabel=op.beneficiaire?op.beneficiaire:op.detail;  
+    var idx2=ALL_OPS.indexOf(op);  
+    var pdfBtn2=op.status==='echec'?'':'<button onclick="event.stopPropagation();voirRecuOp('+idx2+')" style="background:#fff;border:1px solid #1a6b3c;color:#1a6b3c;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128196; PDF</button>';  
+    html+='<div class="op-row"><div class="op-icon" style="background:'+op.bg+'">'+op.ic+'</div><div class="op-info"><div class="op-label">'+op.label+badge+'</div><div class="op-date">'+op.date+(subLabel?' &mdash; '+subLabel:'')+'</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;"><div class="op-amt'+(op.plus?' plus':'')+'">'+( op.plus?'+ ':'- ')+fmt(op.amt)+' '+op.devise+'</div>'+pdfBtn2+'</div></div>';  
+  });  
   html+='</div></div>';  
   return html;  
 }  
   
 function renderInvest(){  
+  function applyCard(icon,bg,col,title,desc,tag){  
+    return '<div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer">'+  
+      '<div style="width:42px;height:42px;border-radius:12px;background:'+bg+';display:flex;align-items:center;justify-content:center;flex-shrink:0">'+icon.replace(/__COL__/g,col)+'</div>'+  
+      '<div style="flex:1;min-width:0">'+  
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px"><span style="font-size:14.5px;font-weight:800;color:#1a1a1a">'+title+'</span>'+(tag?'<span style="font-size:9px;font-weight:700;color:'+col+';background:'+bg+';border-radius:20px;padding:2px 8px">'+tag+'</span>':'')+'</div>'+  
+        '<div style="font-size:12px;color:#6b7280;line-height:1.5">'+desc+'</div>'+  
+      '</div>'+  
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:4px"><polyline points="9,6 15,12 9,18" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+  
+    '</div>';  
+  }  
   var assets=[  
-    {name:'Aktien Deutschland & Europa',detail:'Gro&szlig;unternehmen',val:fmt(630000),perf:'+4,12%',pos:true,bg:'#f0f7f3',col:'#004b35',spark:[82,85,80,88,91,87,95,98,94,102],pct:42},  
-    {name:'Staatsanleihen Deutschland',detail:'AAA &mdash; F&auml;lligkeit 2031',val:fmt(420000),perf:'+1,85%',pos:true,bg:'#eff6ff',col:'#2563eb',spark:[70,71,70,72,73,71,74,74,75,76],pct:28},  
-    {name:'Immobilienfonds Deutschland',detail:'Deka Immobilien',val:fmt(270000),perf:'+3,40%',pos:true,bg:'#f0fdf4',col:'#16a34a',spark:[60,62,61,63,65,64,67,66,68,70],pct:18},  
-    {name:'Physisches Gold',detail:'ETC &mdash; Zertifizierte Barren',val:fmt(120000),perf:'-0,72%',pos:false,bg:'#fefce8',col:'#ca8a04',spark:[90,88,89,86,87,85,84,86,85,84],pct:8},  
-    {name:'Private-Equity-Fonds',detail:'Serie B/C',val:fmt(60000),perf:'+6,50%',pos:true,bg:'#f5f3ff',col:'#7c3aed',spark:[50,52,54,51,56,58,57,62,65,68],pct:4},  
+    {name:'Actions Crédit Agricole Global',detail:'Grandes capitalisations mondiales',val:fmt(Math.round(SOLDE*0.42)),perf:'+4,12%',pos:true,bg:'#fff5f5',col:'#1a6b3c',spark:[82,85,80,88,91,87,95,98,94,102],pct:42},  
+    {name:'Obligations \u00c9tat',detail:'AAA &mdash; Maturit\u00e9 2031',val:fmt(Math.round(SOLDE*0.28)),perf:'+1,85%',pos:true,bg:'#eff6ff',col:'#2563eb',spark:[70,71,70,72,73,71,74,74,75,76],pct:28},  
+    {name:'Fonds Immobilier',detail:'SIAT &mdash; Afrique de l\'Ouest',val:fmt(Math.round(SOLDE*0.18)),perf:'+3,40%',pos:true,bg:'#f0fdf4',col:'#16a34a',spark:[60,62,61,63,65,64,67,66,68,70],pct:18},  
+    {name:'Or physique Crédit Agricole',detail:'ETC &mdash; Lingots certifi\u00e9s',val:fmt(Math.round(SOLDE*0.08)),perf:'-0,72%',pos:false,bg:'#fefce8',col:'#ca8a04',spark:[90,88,89,86,87,85,84,86,85,84],pct:8},  
+    {name:'Private Equity Fund',detail:'Crédit Agricole PE &mdash; S\u00e9ries B/C',val:fmt(Math.round(SOLDE*0.04)),perf:'+6,50%',pos:true,bg:'#f5f3ff',col:'#7c3aed',spark:[50,52,54,51,56,58,57,62,65,68],pct:4},  
   ];  
-  var perfData=[{period:'Seit dem '+DATE_CREATION,val:'+3,84%',pos:true},{period:'Letzte 12 Monate',val:'+7,22%',pos:true},{period:'Letzte 3 Jahre',val:'+18,50%',pos:true}];  
+  var perfData=[{period:t('investPerfDepuis')+' '+DATE_CREATION,val:'+3,84%',pos:true},{period:'12 derniers mois',val:'+7,22%',pos:true},{period:'3 derni\u00e8res ann\u00e9es',val:'+18,50%',pos:true}];  
   var html='<div class="invest-wrap">';  
-  html+='<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:2px">Portfolio</div><div style="font-size:12px;color:#9b7a7a;margin-bottom:16px">Heute aktualisiert</div>';  
-  html+='<div class="invest-summary"><div class="invest-summary-label">Gesamtwert des Portfolios</div><div class="invest-summary-val">'+fmt(SOLDE)+' <span style="font-size:10px;font-weight:700;opacity:.75">EUR</span></div><div class="invest-summary-perf"><span class="invest-summary-badge">+3,84% seit Jahresbeginn</span><span>Performance seit '+DATE_CREATION+'</span></div><div class="invest-summary-grid"><div class="invest-summary-cell"><div class="invest-summary-cell-label">Unrealisierter Gewinn</div><div class="invest-summary-cell-val">+57 840 EUR</div></div><div class="invest-summary-cell"><div class="invest-summary-cell-label">Ertr&auml;ge 2025</div><div class="invest-summary-cell-val">24 720 EUR</div></div></div></div>';  
-  html+='<div class="invest-section-title">Portfolioaufteilung</div>';  
-  html+='<div class="invest-card"><div class="invest-donut-wrap">'+donutSVG()+'<div class="invest-legend">'+[{name:'Aktien',pct:'42%',col:'#004b35'},{name:'Anleihen',pct:'28%',col:'#2563eb'},{name:'Immobilien',pct:'18%',col:'#16a34a'},{name:'Rohstoffe',pct:'8%',col:'#f59e0b'},{name:'Alternativ',pct:'4%',col:'#7c3aed'}].map(function(l){return '<div class="invest-legend-item"><div class="invest-legend-dot" style="background:'+l.col+'"></div><div class="invest-legend-name">'+l.name+'</div><div class="invest-legend-pct">'+l.pct+'</div></div>';}).join('')+'</div></div>';  
+  html+='<div style="font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:2px">'+t('investTitre')+'</div><div style="font-size:12px;color:#9b7a7a;margin-bottom:16px">'+t('investMaj')+'</div>';  
+  html+='<div class="invest-summary"><div class="invest-summary-label">'+t('investValeurTotale')+'</div><div class="invest-summary-val">'+fmt(SOLDE)+' <span style="font-size:10px;font-weight:700;opacity:.75">EUR</span></div><div class="invest-summary-perf"><span class="invest-summary-badge">+3,84% YTD</span><span>'+t('investPerfDepuis')+' '+DATE_CREATION+'</span></div><div class="invest-summary-grid"><div class="invest-summary-cell"><div class="invest-summary-cell-label">'+t('investInterets')+'</div><div class="invest-summary-cell-val">+0,00 EUR</div></div><div class="invest-summary-cell"><div class="invest-summary-cell-label">'+t('investDernierMvt')+'</div><div class="invest-summary-cell-val">15/12/2026</div></div></div></div>';  
+  html+='<div class="invest-section-title">'+t('investRepartition')+'</div>';  
+  html+='<div class="invest-card"><div class="invest-donut-wrap">'+donutSVG()+'<div class="invest-legend">'+[{name:'Actions',pct:'42%',col:'#1a6b3c'},{name:'Obligataire',pct:'28%',col:'#2563eb'},{name:'Immobilier',pct:'18%',col:'#16a34a'},{name:'Mati\u00e8res',pct:'8%',col:'#f59e0b'},{name:'Alternatif',pct:'4%',col:'#7c3aed'}].map(function(l){return '<div class="invest-legend-item"><div class="invest-legend-dot" style="background:'+l.col+'"></div><div class="invest-legend-name">'+l.name+'</div><div class="invest-legend-pct">'+l.pct+'</div></div>';}).join('')+'</div></div>';  
   assets.forEach(function(a){html+='<div class="invest-bar-row"><div class="invest-bar-label-row"><span class="invest-bar-label">'+a.name+'</span><span class="invest-bar-val">'+a.pct+'%</span></div><div class="invest-bar-track"><div class="invest-bar-fill" style="width:'+a.pct+'%;background:'+a.col+'"></div></div></div>';});  
   html+='</div>';  
-  html+='<div class="invest-section-title">Positionen im Portfolio</div><div class="invest-card">';  
+  html+='<div class="invest-section-title">'+t('investLignes')+'</div><div class="invest-card">';  
   assets.forEach(function(a,i){var border=i<assets.length-1?'border-bottom:1px solid #f5f5f5;':'';html+='<div class="invest-asset-row" style="'+border+'"><div class="invest-asset-icon" style="background:'+a.bg+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="3,17 8,12 13,14 21,7" stroke="'+a.col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="20" x2="21" y2="20" stroke="'+a.col+'" stroke-width="2" stroke-linecap="round"/></svg></div><div class="invest-asset-info"><div class="invest-asset-name">'+a.name+'</div><div class="invest-asset-detail">'+a.detail+'</div><div style="margin-top:4px">'+sparklineSVG(a.spark,a.pos?'#16a34a':'#dc2626')+'</div></div><div class="invest-asset-right"><div class="invest-asset-val">'+a.val+' EUR</div><div class="invest-asset-perf '+(a.pos?'pos':'neg')+'">'+a.perf+'</div></div></div>';});  
   html+='</div>';  
-  html+='<div class="invest-section-title">Historische Performance</div><div class="invest-card">';  
+  html+='<div class="invest-section-title">'+t('investPerfHisto')+'</div><div class="invest-card">';  
   perfData.forEach(function(p){html+='<div class="invest-perf-row"><span class="invest-perf-period">'+p.period+'</span><span class="invest-perf-val '+(p.pos?'pos':'neg')+'">'+p.val+'</span></div>';});  
   html+='</div></div>';  
   return html;  
@@ -363,16 +984,18 @@ function renderInvest(){
   
 function renderPlus(){  
   var rows=[  
-    {label:'Kundennr.',val:N_CLIENT},  
-    {label:'Kunde seit',val:DATE_CREATION},  
-    {label:'Gesch&auml;ftsstelle',val:'Aachener Bank eG Aachen'},  
-    {label:'E-Mail',val:EMAIL_TITULAIRE},  
-    {label:'Stadt',val:VILLE}  
+    {label:t('plusClient'),val:N_CLIENT},  
+    {label:t('plusProfession'),val:'Courtier en mati&egrave;re agricole'},  
+    {label:t('plusClientDepuis'),val:DATE_CREATION},  
+    {label:t('plusAgence'),val:'Crédit Agricole Paris'},  
+    {label:t('plusEmail'),val:EMAIL_TITULAIRE},  
+    {label:t('plusVille'),val:VILLE},  
+    {label:t('plusEmplacement'),val:'Centre-ville, Paris'}  
   ];  
   return '<div style="padding-bottom:80px">'+  
-    '<div style="background:#fff;margin:8px 14px 0;border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.07)"><div style="width:36px;height:36px;border-radius:50%;background:#004b35;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px">'+INITIALES+'</div><div><div style="font-weight:900;font-size:12px;color:#004b35">'+NOM.toUpperCase()+'</div><div style="font-size:9px;color:#6b7280;margin-top:1px">Kontoinhaber &middot; Aachener Bank eG</div><div style="font-size:9px;color:#aaa;margin-top:1px">'+VILLE+'</div></div></div>'+  
-    '<div style="margin:12px 14px 0;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)">'+rows.map(function(r){return '<div class="menu-row"><div class="menu-icon-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#004b35" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#004b35" stroke-width="1.8" stroke-linecap="round"/></svg></div><span style="flex:1;font-size:14px;color:#333;font-weight:500">'+r.label+'</span><span style="font-size:13px;font-weight:700;color:#1a1a1a;max-width:55%;word-break:break-all;text-align:right">'+r.val+'</span></div>';}).join('')+'</div>'+  
-    '<div style="padding:6px 14px"><button id="btn-logout2" style="width:100%;background:#fff;color:#004b35;border:1.5px solid #004b35;border-radius:8px;padding:6px;font-weight:700;font-size:11px">Abmelden</button></div>'+  
+    '<div style="background:#fff;margin:8px 14px 0;border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.07)"><div style="width:36px;height:36px;border-radius:50%;background:#1a6b3c;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px">'+INITIALES+'</div><div><div style="font-weight:900;font-size:12px;color:#1a6b3c">'+NOM.toUpperCase()+'</div><div style="font-size:9px;color:#6b7280;margin-top:1px">Courtier en mati&egrave;re agricole</div><div style="font-size:9px;color:#aaa;margin-top:1px">'+VILLE+'</div></div></div>'+  
+    '<div style="margin:12px 14px 0;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);background:#fff">'+rows.map(function(r,i){return '<div style="padding:12px 16px;'+(i<rows.length-1?'border-bottom:1px solid #f3f4f6':'')+'">'+'<div style="font-size:10px;font-weight:700;color:#9b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">'+r.label+'</div>'+'<div style="font-size:14px;font-weight:700;color:#1a1a1a;line-height:1.4">'+r.val+'</div>'+'</div>';}).join('')+'</div>'+  
+    '<div style="padding:6px 14px"><button id="btn-logout2" style="width:100%;background:#fff;color:#1a6b3c;border:1.5px solid #1a6b3c;border-radius:8px;padding:6px;font-weight:700;font-size:11px">'+t('plusDeco')+'</button></div>'+  
   '</div>';  
 }  
   
@@ -383,14 +1006,271 @@ function renderApp(){
   else if(currentTab==='virements') content=renderVirements();  
   else if(currentTab==='historique') content=renderHistorique();  
   else if(currentTab==='investissements') content=renderInvest();  
+  else if(currentTab==='documents') content=renderDocuments();  
   else if(currentTab==='plus') content=renderPlus();  
-  var notifPanel='<div id="notif-panel" onclick="if(event.target.id===\'notif-panel\')this.style.display=\'none\'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:flex-start;justify-content:center;padding-top:60px"><div style="background:#fff;border-radius:16px;width:90%;max-width:360px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.2)"><div style="background:#004b35;padding:16px 18px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:18px;font-weight:800;color:#fff">&#128226; Benachrichtigungen</div><button onclick="document.getElementById(\'notif-panel\').style.display=\'none\'" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:18px;cursor:pointer;font-weight:700">&times;</button></div><div style="padding:16px;border-bottom:1px solid #f0f0f0;display:flex;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:#f0f7f3;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px">&#128274;</div><div><div style="font-size:14px;font-weight:800;color:#004b35">Konto gesperrt</div><div style="font-size:13px;color:#333;margin-top:4px;line-height:1.5">Ihr Aachener Bank eG Konto ist gesperrt. Eine Zahlung von <b>'+fmt(FRAIS)+' EUR</b> ist erforderlich, um Ihre Mittel freizugeben.</div><div style="font-size:11px;color:#aaa;margin-top:6px">Heute um 09:00</div></div></div><div style="padding:16px;display:flex;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:#fff8e7;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px">&#9888;</div><div><div style="font-size:14px;font-weight:800;color:#d97706">Handlung erforderlich</div><div style="font-size:13px;color:#333;margin-top:4px;line-height:1.5">Keine Transaktion m&ouml;glich. Guthaben: <b>'+fmt(SOLDE)+' EUR</b>.</div><div style="font-size:11px;color:#aaa;margin-top:6px">Heute um 09:01</div></div></div></div></div>';  
-  var sidePanel='<div id="side-overlay" onclick="document.getElementById(\'side-panel\').style.transform=\'translateX(-100%)\';this.style.display=\'none\'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:998"></div><div id="side-panel" style="position:fixed;top:0;left:0;width:82%;max-width:320px;height:100vh;background:#fff;z-index:999;transform:translateX(-100%);transition:transform 0.3s ease;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,0.15)"><div style="background:linear-gradient(135deg,#004b35,#00301f);padding:28px 20px 20px;color:#fff"><div style="display:flex;align-items:center;gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">'+INITIALES_GEST+'</div><div><div style="font-weight:800;font-size:16px">'+NOM_GEST+'</div><div style="font-size:11px;opacity:0.8">Privatkundenberater</div><div style="font-size:10px;opacity:0.65">Aachener Bank eG Aachen</div></div></div><div style="display:flex;gap:8px;margin-top:14px"><span style="background:rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700">Genossenschaftsbank</span></div></div><div style="padding:16px 20px"><div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px">INFORMATIONEN</div><div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f5f5f5"><div style="width:36px;height:36px;border-radius:50%;background:#f0f7f3;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#004b35" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#004b35" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><div style="font-size:11px;color:#aaa">Gesch&auml;ftliche E-Mail</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;word-break:break-all">'+EMAIL_GEST+'</div></div></div><div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f5f5f5"><div style="width:36px;height:36px;border-radius:50%;background:#f0f7f3;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" stroke="#004b35" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#004b35" stroke-width="1.8"/></svg></div><div><div style="font-size:11px;color:#aaa">Gesch&auml;ftsstelle</div><div style="font-size:13px;font-weight:700;color:#1a1a1a">Aachener Bank eG</div><div style="font-size:11px;color:#aaa">Aachen, Deutschland</div></div></div><div style="background:#f0f7f3;border-radius:12px;padding:14px;margin-top:16px"><div style="font-size:10px;font-weight:700;color:#004b35;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">JETZT KONTAKTIEREN</div><button id="side-contact-btn" onclick="var el=document.getElementById(\'side-email-reveal\');el.style.display=el.style.display===\'none\'?\'block\':\'none\'" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#004b35;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg> Nachricht senden</button><div id="side-email-reveal" style="display:none;margin-top:10px;background:#fff;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;color:#004b35;word-break:break-all;text-align:center;border:1px solid #c8e6d5">&#9993; '+EMAIL_GEST+'</div></div></div></div>';  
+  var notifPanel='<div id="notif-panel" onclick="if(event.target.id===\'notif-panel\')this.style.display=\'none\'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:flex-start;justify-content:center;padding-top:60px"><div style="background:#fff;border-radius:16px;width:90%;max-width:360px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.2)"><div style="background:#1a6b3c;padding:16px 18px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:18px;font-weight:800;color:#fff">&#128276; Notifications</div><button onclick="document.getElementById(\'notif-panel\').style.display=\'none\'" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:18px;cursor:pointer;font-weight:700">&times;</button></div><div style="padding:16px;border-bottom:1px solid #f0f0f0;display:flex;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px">&#10003;</div><div><div style="font-size:14px;font-weight:800;color:#15803d">Compte actif</div><div style="font-size:13px;color:#333;margin-top:4px;line-height:1.5">Votre compte Crédit Agricole est actif et op&eacute;rationnel. Solde disponible&nbsp;: '+fmt(SOLDE)+' EUR.</div><div style="font-size:11px;color:#aaa;margin-top:6px">Aujourd\'hui</div></div></div><div style="padding:16px;border-bottom:1px solid #f0f0f0;display:flex;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px">&#128179;</div><div><div style="font-size:14px;font-weight:800;color:#1d4ed8">Dernier mouvement</div><div style="font-size:13px;color:#333;margin-top:4px;line-height:1.5">Virement re&ccedil;u de <b>44 000,00 EUR</b> le 17/01/2024. Op&eacute;ration enregistr&eacute;e avec succ&egrave;s.</div><div style="font-size:11px;color:#aaa;margin-top:6px">17/01/2024</div></div></div><div style="padding:16px;display:flex;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:#fefce8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px">&#128200;</div><div><div style="font-size:14px;font-weight:800;color:#92400e">Int&eacute;r&ecirc;ts capitalis&eacute;s</div><div style="font-size:13px;color:#333;margin-top:4px;line-height:1.5">Votre portefeuille a g&eacute;n&eacute;r&eacute; <b>+0,00 EUR</b> d\'int&eacute;r&ecirc;ts capitalis&eacute;s depuis l\'ouverture du compte le 11/12/2026.</div><div style="font-size:11px;color:#aaa;margin-top:6px">11/12/2026 &mdash; pr&eacute;sent</div></div></div></div></div>';  
+  var sidePanel='<div id="side-overlay" onclick="document.getElementById(\'side-panel\').style.transform=\'translateX(-100%)\';this.style.display=\'none\'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:998"></div><div id="side-panel" style="position:fixed;top:0;left:0;width:82%;max-width:320px;height:100vh;background:#fff;z-index:999;transform:translateX(-100%);transition:transform 0.3s ease;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,0.15)"><div style="background:linear-gradient(135deg,#1a6b3c,#0f4a28);padding:28px 20px 20px;color:#fff"><div style="display:flex;align-items:center;gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">'+INITIALES_GEST+'</div><div><div style="font-weight:800;font-size:16px">'+NOM_GEST+'</div><div style="font-size:11px;opacity:0.8">'+t('menuConseiller')+'</div><div style="font-size:10px;opacity:0.65">Crédit Agricole Paris</div></div></div><div style="display:flex;gap:8px;margin-top:14px"><span style="background:rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700">'+t('menuBanquePrivee')+'</span></div>' +renderLangSelector()+ '</div><div style="padding:16px 20px"><div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px">'+t('menuInfo')+'</div><div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f5f5f5"><div style="width:36px;height:36px;border-radius:50%;background:#fff5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#1a6b3c" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#1a6b3c" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><div style="font-size:11px;color:#aaa">'+t('menuEmailPro')+'</div><div style="font-size:13px;font-weight:700;color:#1a1a1a;word-break:break-all">'+EMAIL_GEST+'</div></div></div><div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f5f5f5"><div style="width:36px;height:36px;border-radius:50%;background:#fff5f5;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" stroke="#1a6b3c" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#1a6b3c" stroke-width="1.8"/></svg></div><div><div style="font-size:11px;color:#aaa">'+t('menuAgence')+'</div><div style="font-size:13px;font-weight:700;color:#1a1a1a">Crédit Agricole Paris</div><div style="font-size:11px;color:#aaa">Centre-ville, Paris</div></div></div>'  
+    +renderLangSelector()  
+    +'<div style="background:#fff5f5;border-radius:12px;padding:14px;margin-top:16px"><div style="font-size:10px;font-weight:700;color:#1a6b3c;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">'+t('menuContact')+'</div><button id="side-contact-btn" onclick="var el=document.getElementById(\'side-email-reveal\');el.style.display=el.style.display===\'none\'?\'block\':\'none\'" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#1a6b3c;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M2 8l10 7 10-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg> '+t('menuSendMsg')+'</button><div id="side-email-reveal" style="display:none;margin-top:10px;background:#fff;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700;color:#1a6b3c;word-break:break-all;text-align:center;border:1px solid #fca5a5">&#9993; '+EMAIL_GEST+'</div></div></div></div>';  
   return '<div class="app-wrap">'+notifPanel+sidePanel+renderTopBar()+'<div class="scroll">'+content+'</div>'+renderBottomBar()+'</div>';  
+}  
+  
+  
+function telechargerRecuBloq(op){  
+  var today=new Date();  
+  var dd=String(today.getDate()).padStart(2,'0');  
+  var mm2=String(today.getMonth()+1).padStart(2,'0');  
+  var yyyy2=today.getFullYear();  
+  var dateEmission=dd+'/'+mm2+'/'+yyyy2;  
+  var refTRN=op.ref||('TRN-'+Math.random().toString(36).substring(2,8).toUpperCase());  
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;margin:0;padding:24px 20px;color:#222}h1{color:#1a6b3c;font-size:17px;font-weight:900;margin:0 0 2px 0}h2{font-size:10px;font-weight:700;color:#333;margin:0 0 16px 0;text-transform:uppercase;letter-spacing:1px}.section-title{color:#1a6b3c;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:16px 0 5px 0;padding-bottom:3px;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse}td{font-size:11px;padding:4px 0;vertical-align:top;word-break:break-all}td.lbl{color:#666;font-weight:400;width:1%;white-space:nowrap;padding-right:14px;word-break:normal}td.val{color:#222;font-weight:700}td.val.red{color:#dc2626}.bloq-box{margin-top:16px;border:1px solid #fca5a5;border-radius:6px;padding:10px 14px;background:#fff5f5}.bloq-box-title{color:#dc2626;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.bloq-box-text{font-size:10px;color:#dc2626;line-height:1.5}.footer{margin-top:30px;font-size:9px;color:#aaa;text-align:center;line-height:1.6}</style></head><body>'  
+    +'<h1>CRÉDIT AGRICOLE</h1>'  
+    +'<h2>AVIS DE BLOCAGE DE VIREMENT</h2>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Référence de l’opération :</td><td class="val">'+refTRN+'</td></tr>'  
+    +'<tr><td class="lbl">Date d’émission :</td><td class="val">'+dateEmission+'</td></tr>'  
+    +'<tr><td class="lbl">Statut :</td><td class="val red">Bloqué</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">DONNEUR D’ORDRE (ÉMETTEUR)</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">Gilbert Frechon</td></tr>'  
+    +'<tr><td class="lbl">Compte à débiter :</td><td class="val">FR76 3000 4000 0300 0145 2317 94</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">BÉNÉFICIAIRE</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">'+(op.beneficiaire||'')+'</td></tr>'  
+    +'<tr><td class="lbl">Compte à créditer :</td><td class="val">'+(op.iban||op.iban_masque||'—')+'</td></tr>'  
+    +'<tr><td class="lbl">Code BIC :</td><td class="val">'+(op.bic||'AGRIFRPPXXX')+'</td></tr>'  
+    +'<tr><td class="lbl">Nom de la banque :</td><td class="val">'+(op.nomBanque||'Crédit Agricole')+'</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">DÉTAILS FINANCIERS</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Montant :</td><td class="val">'+fmt(op.amt)+' EUR</td></tr>'  
+    +'<tr><td class="lbl">Devise :</td><td class="val">Euros (EUR)</td></tr>'  
+    +'<tr><td class="lbl">Motif / Libellé :</td><td class="val">'+(op.motif||'Transfert de fonds personnels')+'</td></tr>'  
+    +'<tr><td class="lbl">Frais de l’opération :</td><td class="val">0,00 EUR</td></tr>'  
+    +'</table>'  
+    +'<div class=\"bloq-box\"><div class=\"bloq-box-title\">AVIS DE BLOCAGE</div><div class=\"bloq-box-text\">Conformément à la réglementation bancaire en vigueur et aux mesures de sécurité de notre établissement, cette opération de virement a été momentanément suspendue et placée sous statut bloqué pour vérifications complémentaires. Pour toute information relative à la régularisation de cette transaction, veuillez contacter votre conseiller ou le service client.</div></div>'  
+    +'<div class="footer">Ce document est une confirmation informatique de votre ordre de virement émise depuis votre application mobile.<br>Conformément à la réglementation, il est édité à titre d’information et ne nécessite pas de signature manuscrite.<br>Crédit Agricole — 12 place des Étoiles, 75008 Paris</div>'  
+    +'</body></html>';  
+  window._recuHTML=html;  
+  window._recuTitle='Avis de blocage';  
+  currentPage='recu_view';  
+  render();  
+}  
+  
+function telechargerRecu(){  
+  var v=window._virConfirm||{};  
+  var today=new Date();  
+  var dd=String(today.getDate()).padStart(2,'0');  
+  var mm2=String(today.getMonth()+1).padStart(2,'0');  
+  var yyyy2=today.getFullYear();  
+  var dateEmission=dd+'/'+mm2+'/'+yyyy2;  
+  var refTRN=v.ref||('TRN-'+Math.random().toString(36).substring(2,8).toUpperCase()+Math.floor(Math.random()*100000));  
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;margin:0;padding:24px 20px;color:#222}h1{color:#1a6b3c;font-size:17px;font-weight:900;margin:0 0 2px 0}h2{font-size:10px;font-weight:700;color:#333;margin:0 0 16px 0;text-transform:uppercase;letter-spacing:1px}.section-title{color:#1a6b3c;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:16px 0 5px 0;padding-bottom:3px;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse}td{font-size:11px;padding:4px 0;vertical-align:top;word-break:break-all}td.lbl{color:#666;font-weight:400;width:1%;white-space:nowrap;padding-right:14px;word-break:normal}td.val{color:#222;font-weight:700}td.val.red{color:#dc2626}.bloq-box{margin-top:16px;border:1px solid #fca5a5;border-radius:6px;padding:10px 14px;background:#fff5f5}.bloq-box-title{color:#dc2626;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.bloq-box-text{font-size:10px;color:#dc2626;line-height:1.5}.footer{margin-top:30px;font-size:9px;color:#aaa;text-align:center;line-height:1.6}</style></head><body>'  
+    +'<h1>CRÉDIT AGRICOLE</h1>'  
+    +'<h2>AVIS D’EXECUTION DE VIREMENT</h2>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Référence de l’opération :</td><td class="val">'+refTRN+'</td></tr>'  
+    +'<tr><td class="lbl">Date d’émission :</td><td class="val">'+dateEmission+'</td></tr>'  
+    +'<tr><td class="lbl">Statut :</td><td class="val">Exécuté</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">DONNEUR D’ORDRE (ÉMETTEUR)</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">Gilbert Frechon</td></tr>'  
+    +'<tr><td class="lbl">Compte à débiter :</td><td class="val">FR76 3000 4000 0300 0145 2317 94</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">BÉNÉFICIAIRE</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">'+(v.beneficiaire||'')+'</td></tr>'  
+    +'<tr><td class="lbl">Compte à créditer :</td><td class="val">'+(v.iban||'—')+'</td></tr>'  
+    +'<tr><td class="lbl">Code BIC :</td><td class="val">'+(v.bic||'AGRIFRPPXXX')+'</td></tr>'  
+    +'<tr><td class="lbl">Nom de la banque :</td><td class="val">'+(v.nomBanque||'Crédit Agricole')+'</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">DÉTAILS FINANCIERS</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Montant :</td><td class="val">'+(v.montant||'')+' EUR</td></tr>'  
+    +'<tr><td class="lbl">Devise :</td><td class="val">Euros (EUR)</td></tr>'  
+    +'<tr><td class="lbl">Motif / Libellé :</td><td class="val">'+(v.motif||'Transfert de fonds personnels')+'</td></tr>'  
+    +'<tr><td class="lbl">Frais de l’opération :</td><td class="val">0,00 EUR</td></tr>'  
+    +'</table>'  
+    +'<div class="footer">Ce document est une confirmation informatique de votre ordre de virement émise depuis votre application mobile.<br>Conformément à la réglementation, il est édité à titre d’information et ne nécessite pas de signature manuscrite.<br>Crédit Agricole — 12 place des Étoiles, 75008 Paris</div>'  
+    +'</body></html>';  
+  window._recuHTML=html;  
+  window._recuTitle='Reçu de virement';  
+  currentPage='recu_view';  
+  render();  
+}  
+  
+function renderDocuments(){  
+  var html='<div style="background:#f4f6f8;min-height:100vh;padding-bottom:90px;">';  
+  html+='<div style="background:#1a6b3c;padding:16px;padding-top:18px;">';  
+  html+='<div style="font-size:18px;font-weight:900;color:#fff;">'+t('docsTitre')+'</div>';  
+  html+='<div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;">'+t('docsSousTitre')+'</div>';  
+  html+='</div>';  
+  
+  if(DOCS_LIST.length===0){  
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;">';  
+    html+='<div style="font-size:48px;margin-bottom:16px;">&#128196;</div>';  
+    html+='<div style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">'+t('docsAucun')+'</div>';  
+    html+='<div style="font-size:13px;color:#9ca3af;">'+t('docsAucunSub')+'</div>';  
+    html+='</div>';  
+  } else {  
+    html+='<div style="padding:14px;">';  
+    DOCS_LIST.forEach(function(doc,i){  
+      var isBloque=doc.status==='bloque';  
+      var badgeColor=isBloque?'#dc2626':'#1a6b3c';  
+      var badgeBg=isBloque?'#fff5f5':'#f0fdf4';  
+      var badgeText=isBloque?t('docsBloque'):t('docsExecute');  
+      var iconBg=isBloque?'#fff5f5':'#f0fdf4';  
+      html+='<div onclick="ouvrirDoc('+i+')" style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,0.07);display:flex;align-items:center;gap:14px;cursor:pointer;">';  
+      html+='<div style="width:44px;height:44px;border-radius:10px;background:'+iconBg+';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px;">&#128196;</div>';  
+      html+='<div style="flex:1;">';  
+      html+='<div style="font-size:13px;font-weight:800;color:#1a1a1a;">'+( isBloque?t('docsAvisBlocage'):t('docsRecuVir'))+'</div>';  
+      html+='<div style="font-size:11px;color:#6b7280;margin-top:2px;">'+(doc.beneficiaire||'')+' &bull; '+doc.date+'</div>';  
+      html+='<div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-top:3px;">'+fmt(doc.amt)+' EUR</div>';  
+      html+='</div>';  
+      html+='<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">';  
+      html+='<span style="font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;background:'+badgeBg+';color:'+badgeColor+';">'+badgeText+'</span>';  
+      html+='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg>';  
+      html+='</div>';  
+      html+='</div>';  
+    });  
+    html+='</div>';  
+  }  
+  html+='</div>';  
+  return html;  
+}  
+  
+function ouvrirDoc(i){  
+  var doc=DOCS_LIST[i];  
+  if(!doc) return;  
+  var op=null;  
+  ALL_OPS.forEach(function(o){if(o.ref===doc.ref) op=o;});  
+  if(!op) op={beneficiaire:doc.beneficiaire,iban:doc.iban,iban_masque:doc.iban_masque,amt:doc.amt,status:doc.status,ref:doc.ref,label:'Virement'};  
+  var idx=ALL_OPS.indexOf(op);  
+  if(idx===-1){  
+    window._recuTempOp=op;  
+    voirRecuOpObj(op);  
+  } else {  
+    voirRecuOp(idx);  
+  }  
+}  
+  
+function voirRecuOpObj(op){  
+  var today=new Date();  
+  var dd=String(today.getDate()).padStart(2,'0');  
+  var mm2=String(today.getMonth()+1).padStart(2,'0');  
+  var yyyy2=today.getFullYear();  
+  var dateEmission=dd+'/'+mm2+'/'+yyyy2;  
+  var isBloque=op.status==='bloque';  
+  var refTRN=op.ref||('TRN-'+Math.random().toString(36).substring(2,8).toUpperCase());  
+  var titreH2=isBloque?'AVIS DE BLOCAGE DE VIREMENT':'AVIS D’EXECUTION DE VIREMENT';  
+  var statutVal=isBloque?'<td class="val red">Bloqué</td>':'<td class="val">Exécuté</td>';  
+  var bloqBox=isBloque?'<div class="bloq-box"><div class="bloq-box-title">AVIS DE BLOCAGE</div><div class="bloq-box-text">BLOQTEXT</div></div>':'';  
+  bloqBox=bloqBox.replace('BLOQTEXT','Conformément à la réglementation bancaire en vigueur et aux mesures de sécurité de notre établissement, cette opération de virement a été momentanément suspendue et placée sous statut bloqué pour vérifications complémentaires. Pour toute information relative à la régularisation de cette transaction, veuillez contacter votre conseiller ou le service client.');  
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;margin:0;padding:24px 20px;color:#222}h1{color:#1a6b3c;font-size:17px;font-weight:900;margin:0 0 2px 0}h2{font-size:10px;font-weight:700;color:#333;margin:0 0 16px 0;text-transform:uppercase;letter-spacing:1px}.section-title{color:#1a6b3c;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:16px 0 5px 0;padding-bottom:3px;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse}td{font-size:11px;padding:4px 0;vertical-align:top;word-break:break-all}td.lbl{color:#666;font-weight:400;width:1%;white-space:nowrap;padding-right:14px;word-break:normal}td.val{color:#222;font-weight:700}td.val.red{color:#dc2626}.bloq-box{margin-top:16px;border:1px solid #fca5a5;border-radius:6px;padding:10px 14px;background:#fff5f5}.bloq-box-title{color:#dc2626;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.bloq-box-text{font-size:10px;color:#dc2626;line-height:1.5}.footer{margin-top:30px;font-size:9px;color:#aaa;text-align:center;line-height:1.6}</style></head><body>'  
+    +'<h1>CRÉDIT AGRICOLE</h1>'  
+    +'<h2>'+titreH2+'</h2>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Référence de l’opération :</td><td class="val">'+refTRN+'</td></tr>'  
+    +'<tr><td class="lbl">Date d’émission :</td><td class="val">'+dateEmission+'</td></tr>'  
+    +'<tr><td class="lbl">Statut :</td>'+statutVal+'</tr>'  
+    +'</table>'  
+    +'<div class="section-title">DONNEUR D’ORDRE (ÉMETTEUR)</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">Gilbert Frechon</td></tr>'  
+    +'<tr><td class="lbl">Compte à débiter :</td><td class="val">FR76 3000 4000 0300 0145 2317 94</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">BÉNÉFICIAIRE</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Nom / Raison Sociale :</td><td class="val">'+(op.beneficiaire||op.label||'')+'</td></tr>'  
+    +'<tr><td class="lbl">Compte à créditer :</td><td class="val">'+(op.iban||op.iban_masque||'—')+'</td></tr>'  
+    +'<tr><td class="lbl">Code BIC :</td><td class="val">'+(op.bic||'AGRIFRPPXXX')+'</td></tr>'  
+    +'<tr><td class="lbl">Nom de la banque :</td><td class="val">'+(op.nomBanque||'Crédit Agricole')+'</td></tr>'  
+    +'</table>'  
+    +'<div class="section-title">DÉTAILS FINANCIERS</div>'  
+    +'<table>'  
+    +'<tr><td class="lbl">Montant :</td><td class="val">'+fmt(op.amt)+' EUR</td></tr>'  
+    +'<tr><td class="lbl">Devise :</td><td class="val">Euros (EUR)</td></tr>'  
+    +'<tr><td class="lbl">Motif / Libellé :</td><td class="val">'+(op.motif||'Transfert de fonds personnels')+'</td></tr>'  
+    +'<tr><td class="lbl">Frais de l’opération :</td><td class="val">0,00 EUR</td></tr>'  
+    +'</table>'  
+    +bloqBox  
+    +'<div class="footer">Ce document est une confirmation informatique de votre ordre de virement émise depuis votre application mobile.<br>Conformément à la réglementation, il est édité à titre d’information et ne nécessite pas de signature manuscrite.<br>Crédit Agricole — 12 place des Étoiles, 75008 Paris</div>'  
+    +'</body></html>';  
+  window._recuHTML=html;  
+  window._recuTitle=isBloque?'Avis de blocage':'Reçu de virement';  
+  currentPage='recu_view';  
+  render();  
+}  
+  
+function voirRecuOp(idx){  
+  var op=ALL_OPS[idx]||{};  
+  voirRecuOpObj(op);  
+}  
+  
+function renderVirementOK(){  
+  var v=window._virConfirm||{};  
+  return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;background:#fff;text-align:center">'  
+    +'<div style="width:100px;height:100px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin-bottom:32px">'  
+    +'<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 24l9 9 15-16" stroke="#1a6b3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'  
+    +'</div>'  
+    +'<div style="font-size:28px;font-weight:900;color:#1a1a1a;margin-bottom:16px">'+t('virOkTitre')+'</div>'  
+    +'<div style="font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:4px">'+t('virOkTxt1')+'</div>'  
+    +'<div style="font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:40px">'+t('virOkTxt2')+'</div>'  
+    +'<button onclick="telechargerRecu()" style="width:100%;max-width:340px;background:#fff;color:#1a6b3c;border:2px solid #1a6b3c;border-radius:14px;padding:18px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">'  
+    +'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="#1a6b3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="17" width="18" height="4" rx="1" stroke="#1a6b3c" stroke-width="2"/></svg>'  
+    +t('virOkPdf')  
+    +'</button>'  
+    +'<button onclick="currentPage=\'app\';currentTab=\'accueil\';render();" style="width:100%;max-width:340px;background:#1a6b3c;color:#fff;border:none;border-radius:14px;padding:18px;font-size:16px;font-weight:700;cursor:pointer">'  
+    +t('virOkRetour')  
+    +'</button>'  
+    +'</div>';  
+}  
+  
+function renderVirementEchec(){  
+  return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;background:#fff;text-align:center">'  
+    +'<div style="width:100px;height:100px;border-radius:50%;background:#fef2f2;display:flex;align-items:center;justify-content:center;margin-bottom:32px">'  
+    +'<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><line x1="14" y1="14" x2="34" y2="34" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><line x1="34" y1="14" x2="14" y2="34" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>'  
+    +'</div>'  
+    +'<div style="font-size:28px;font-weight:900;color:#1a1a1a;margin-bottom:16px">Échec du virement</div>'  
+    +'<div style="font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:4px">Votre virement n\'a pas pu être traité.</div>'  
+    +'<div style="font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:8px">Vos virements précédents en attente ont été bloqués.</div>'  
+    +'<div style="background:#fff5f5;border:1.5px solid #fca5a5;border-radius:12px;padding:14px 18px;margin:16px 0 32px;max-width:340px">'  
+    +'<div style="font-size:13px;color:#dc2626;font-weight:700;line-height:1.5">Un e-mail de notification de blocage a été envoyé pour les opérations concernées.</div>'  
+    +'</div>'  
+    +'<button onclick="currentPage=\'app\';currentTab=\'historique\';render();" style="width:100%;max-width:340px;background:#fff;color:#1a6b3c;border:2px solid #1a6b3c;border-radius:14px;padding:18px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:14px">'  
+    +'Voir l\'historique'  
+    +'</button>'  
+    +'<button onclick="currentPage=\'app\';currentTab=\'accueil\';render();" style="width:100%;max-width:340px;background:#1a6b3c;color:#fff;border:none;border-radius:14px;padding:18px;font-size:16px;font-weight:700;cursor:pointer">'  
+    +'Retour à l\'accueil'  
+    +'</button>'  
+    +'</div>';  
+}  
+  
+function renderRecuView(){  
+  var html=window._recuHTML||'';  
+  var encoded=html.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');  
+  return '<div style="min-height:100vh;background:#e8e8e8;">'  
+    +'<div style="background:#1a6b3c;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;">'  
+    +'<button onclick="currentPage=\'app\';currentTab=\'virements\';render();" style="background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:36px;height:36px;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;">&larr;</button>'  
+    +'<span style="font-size:16px;font-weight:700;color:#fff;">'+(window._recuTitle||'Document')+'</span>'  
+    +'</div>'  
+    +'<div style="padding:12px;">'  
+    +'<div style="background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.12);overflow:hidden;">'  
+    +'<iframe srcdoc="'+encoded+'" style="width:100%;height:85vh;border:none;display:block;" scrolling="yes"></iframe>'  
+    +'</div>'  
+    +'</div>'  
+    +'</div>';  
 }  
   
 function render(){  
   var root=document.getElementById('root');  
+  if(!root) return;  
+  if(currentPage==='virement_ok'){root.innerHTML=renderVirementOK();return;}  
+  if(currentPage==='virement_echec'){root.innerHTML=renderVirementEchec();return;}  
+  if(currentPage==='recu_view'){root.innerHTML=renderRecuView();return;}  
   if(currentPage==='login'){  
     root.innerHTML=renderLogin();  
     var btnEye=document.getElementById('btn-eye');  
@@ -401,13 +1281,30 @@ function render(){
     function doLogin(){  
       var id=inpId?inpId.value.trim():'';  
       var code=inpCode?inpCode.value.trim():'';  
-      if(!id||!code){loginErr='Bitte f&uuml;llen Sie alle Felder aus.';render();return;}  
-      if(id!=='3535442323'||code!=='124222'){loginErr='Kennung oder Code falsch.';render();return;}  
-      loginLoading=true;loginErr='';render();  
-      setTimeout(function(){  
-        loginLoading=false;currentPage='app';render();  
-        setTimeout(function(){showSplashOverlay();},300);  
-      },1000);  
+      if(!id||!code){loginErr=t('loginErrChamps');render();return;}  
+      if(id!=='3535442323'||code!=='124222'){loginErr=t('loginErrIncorrect');render();return;}  
+      var btn=document.getElementById('btn-login');  
+      if(btn){  
+        btn.disabled=true;  
+        btn.innerHTML='<div class="login-spinner"></div><span>'+t('loginBtnCours')+'</span>';  
+        btn.style.opacity='0.9';  
+      }  
+      // Charger l'état partagé depuis Firestore (solde, ops, docs) avant d'entrer dans l'app.  
+      // Si Firebase n'est pas disponible, loadSharedStateFromFirestore résout  
+      // immédiatement avec les valeurs par défaut (mode hors-ligne).  
+      loadSharedStateFromFirestore(function(){  
+        SOLDE = _sharedState.solde;  
+        if(_sharedState.ops && _sharedState.ops.length>0){  
+          ALL_OPS = _sharedState.ops;  
+        } else {  
+          ALL_OPS = ALL_OPS_DEFAULT.slice();  
+        }  
+        DOCS_LIST = _sharedState.docs || [];  
+        setTimeout(function(){  
+          loginLoading=false;currentPage='app';render();  
+          listenToSharedState(); // écoute les changements en temps réel après connexion (no-op si hors-ligne)  
+        },300);  
+      });  
     }  
     if(btnLogin) btnLogin.addEventListener('click',doLogin);  
     [inpId,inpCode].forEach(function(el){if(el) el.addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});});  
@@ -420,7 +1317,20 @@ function render(){
     if(bl2) bl2.addEventListener('click',function(){currentPage='login';loginErr='';currentTab='accueil';render();});  
   }  
 }  
-render();  
+  
+// CORRECTIF : s'assurer que le DOM est prêt avant le premier render(),  
+// pour éviter tout risque d'erreur si le script s'exécutait avant la  
+// création de #root dans certains contextes de chargement (fichier local,  
+// cache agressif, etc).  
+function boot(){  
+  loadLang();  
+  render();  
+}  
+if (document.readyState === 'loading') {  
+  document.addEventListener('DOMContentLoaded', boot);  
+} else {  
+  boot();  
+}  
 </script>  
 </body>  
 </html>  
