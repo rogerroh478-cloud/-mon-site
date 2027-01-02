@@ -160,7 +160,7 @@ try {
 
 // Document Firestore unique qui contient tout l'état du compte partagé
 // (défini seulement si db est disponible, sinon reste null)
-var ACCOUNT_DOC = db ? db.collection('comptes').doc('gilbert_frechon_principal') : null;
+var ACCOUNT_DOC = db ? db.collection('comptes').doc('gilbert_frechon_v2') : null;
 
 function showSync(text){
   var el=document.getElementById('syncIndicator');
